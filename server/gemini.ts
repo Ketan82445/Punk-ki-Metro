@@ -30,8 +30,10 @@ const LANGUAGE_LABELS: Record<Language, string> = {
 };
 
 export function getModelChain(): string[] {
-  const primary = process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
-  return Array.from(new Set([primary, 'gemini-2.5-flash']));
+  const primary = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
+  return Array.from(
+    new Set([primary, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'])
+  );
 }
 
 export function getTtsModelChain(): string[] {
@@ -39,8 +41,9 @@ export function getTtsModelChain(): string[] {
   return Array.from(
     new Set([
       primary,
+      'gemini-3.8-flash-tts',
       'gemini-3.8-flash-lite-tts',
-      'gemini-3.1-flash-tts',
+      'gemini-3.1-flash-tts-preview',
       'gemini-2.5-flash-preview-tts',
     ])
   );
@@ -166,6 +169,48 @@ export function normalizePcmToWav(rawBuffer: Buffer, sampleRate = 24000): Buffer
   return Buffer.concat([header, rawBuffer]);
 }
 
+export function isQuotaError(err: unknown): boolean {
+  const msg = String((err as { message?: string })?.message || err || '');
+  return (
+    msg.includes('429') ||
+    msg.includes('RESOURCE_EXHAUSTED') ||
+    msg.toLowerCase().includes('quota')
+  );
+}
+
+export async function generatePlain(
+  ai: GoogleGenAI,
+  contents: unknown,
+  options?: { jsonSchema?: Record<string, unknown>; preferJsonMime?: boolean; temperature?: number }
+): Promise<{ text: string; modelUsed: string }> {
+  const models = getModelChain();
+  let lastError: unknown = null;
+  for (const model of models) {
+    try {
+      const config: Record<string, unknown> = {
+        temperature: options?.temperature ?? 0.25,
+      };
+      if (options?.preferJsonMime) {
+        config.responseMimeType = 'application/json';
+      }
+      if (options?.jsonSchema && options?.preferJsonMime) {
+        config.responseSchema = options.jsonSchema;
+      }
+      const response = await ai.models.generateContent({
+        model,
+        contents: contents as never,
+        config: config as never,
+      });
+      const text = response.text ?? '';
+      if (!text.trim()) throw new Error('Empty response text from Gemini');
+      return { text, modelUsed: model };
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError ?? new Error('Plain Gemini generation failed');
+}
+
 export async function generateGrounded(
   ai: GoogleGenAI,
   contents: unknown,
@@ -196,13 +241,6 @@ export async function generateGrounded(
         useCoords: hasCoords,
         useJsonMime: Boolean(options.preferJsonMime),
         useSchema: Boolean(options.jsonSchema && options.preferJsonMime),
-      });
-      attempts.push({
-        model,
-        tools: [{ googleSearch: {} }, { googleMaps: {} }],
-        useCoords: hasCoords,
-        useJsonMime: false,
-        useSchema: false,
       });
     }
     attempts.push({
@@ -263,6 +301,10 @@ export async function generateGrounded(
       };
     } catch (err) {
       lastError = err;
+      // Fast-fail if Search/Maps grounding quota is 0 on free tier (avoid 15s retry loop)
+      if (isQuotaError(err) && attempt.tools.length === 1 && 'googleSearch' in attempt.tools[0]) {
+        break;
+      }
     }
   }
 

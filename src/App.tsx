@@ -89,7 +89,7 @@ export function App() {
   const [telemetry, setTelemetry] = useState<TelemetryLog>({
     fallbackLevel: 3,
     fallbackLabel: 'Cached Verified Pack',
-    activeModel: 'gemini-3.8-flash',
+    activeModel: 'gemini-3.5-flash-lite',
     activeTtsModel: 'gemini-3.8-flash-tts',
     lastNarrateMs: null,
     lastTtsMs: null,
@@ -247,7 +247,7 @@ export function App() {
 
     narrateInFlightRef.current = true;
     const controller = new AbortController();
-    const timeoutMs = telemetry.forceSlowNetwork ? 1200 : 5000;
+    const timeoutMs = telemetry.forceSlowNetwork ? 1200 : 7500;
     const timer = window.setTimeout(() => controller.abort(), timeoutMs);
 
     try {

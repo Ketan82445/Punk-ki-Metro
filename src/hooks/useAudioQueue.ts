@@ -119,7 +119,7 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
 
       const promise = (async () => {
         const controller = new AbortController();
-        const timeoutMs = forceSlowRef.current ? 1500 : 5000;
+        const timeoutMs = forceSlowRef.current ? 1500 : 8000;
         const timer = window.setTimeout(() => controller.abort(), timeoutMs);
         const startedAt = performance.now();
 

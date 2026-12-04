@@ -9,11 +9,13 @@ import {
   extractGroundingSources,
   extractJson,
   generateGrounded,
+  generatePlain,
   generateTtsAudio,
   getApiKey,
   getClient,
   getModelChain,
   getTtsModelChain,
+  isQuotaError,
 } from './gemini.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -188,13 +190,40 @@ Rules:
 }`;
 
     const contents = buildImageParts(prompt, frameBase64);
-    const result = await generateGrounded(ai, contents, {
-      lat: typeof lat === 'number' ? lat : undefined,
-      lng: typeof lng === 'number' ? lng : undefined,
-      useMaps: true,
-      jsonSchema: NARRATE_SCHEMA,
-      preferJsonMime: true,
-    });
+    let result: { text: string; sources: ReturnType<typeof extractGroundingSources>; modelUsed: string };
+    let usedVerifiedPackOnly = false;
+
+    try {
+      result = await generateGrounded(ai, contents, {
+        lat: typeof lat === 'number' ? lat : undefined,
+        lng: typeof lng === 'number' ? lng : undefined,
+        useMaps: true,
+        jsonSchema: NARRATE_SCHEMA,
+        preferJsonMime: true,
+      });
+    } catch (groundErr) {
+      if (isQuotaError(groundErr) && Array.isArray(factPack) && factPack.length > 0) {
+        usedVerifiedPackOnly = true;
+        const packOnlyPrompt = `${prompt}\n\nIMPORTANT: Live Web Search quota is unavailable; use ONLY the Verified Fact Pack provided above and preserve its exact sourceTitle and sourceUrl. Do NOT add external unverified claims.`;
+        const plainRes = await generatePlain(ai, buildImageParts(packOnlyPrompt, frameBase64), {
+          jsonSchema: NARRATE_SCHEMA,
+          preferJsonMime: true,
+          temperature: 0.15,
+        });
+        const packSources = (
+          factPack as Array<{ sourceTitle?: string; sourceUrl?: string }>
+        )
+          .filter((f) => f.sourceUrl?.startsWith('http'))
+          .map((f) => ({
+            title: f.sourceTitle || 'Verified Fact Pack',
+            url: f.sourceUrl as string,
+            kind: 'pack' as const,
+          }));
+        result = { ...plainRes, sources: packSources };
+      } else {
+        throw groundErr;
+      }
+    }
 
     const parsed = extractJson<{
       sentences?: Array<{
@@ -249,7 +278,7 @@ Rules:
       budgetBreakdown,
       modelUsed: result.modelUsed,
       latencyMs: Date.now() - startedAt,
-      fallbackLevel: 'live',
+      fallbackLevel: usedVerifiedPackOnly ? 'cached' : 'live',
     });
   } catch (err) {
     res.status(502).json({
@@ -334,13 +363,43 @@ Rider Question: ${question}`;
       const ungroundedStart = Date.now();
       const primaryModel = getModelChain()[0];
 
+      const packSources = Array.isArray(factPack)
+        ? (factPack as Array<{ sourceTitle?: string; sourceUrl?: string }>)
+            .filter((f) => f.sourceUrl?.startsWith('http'))
+            .map((f) => ({
+              title: f.sourceTitle || 'Verified Fact Pack',
+              url: f.sourceUrl as string,
+              kind: 'pack' as const,
+            }))
+        : [];
+
+      const groundedPromise = generateGrounded(ai, groundedContents, {
+        lat: Number(lat),
+        lng: Number(lng),
+        useMaps: true,
+        preferJsonMime: false,
+      })
+        .catch(async (err) => {
+          if (isQuotaError(err)) {
+            const packPrompt =
+              packSources.length > 0
+                ? `${groundedPrompt}\n\nNote: Live Web Search quota returned 429 on the active free-tier key. Answer ONLY from the Verified Pack notes above and clearly mention the Verified Pack citations.`
+                : `Live Google Search/Maps grounding quota returned 429 on this free-tier API key; no live web sources could be retrieved. Briefly answer using verified Pune Metro route context for ${stationName} and note that live Search billing is not enabled.`;
+            const plain = await generatePlain(ai, buildImageParts(packPrompt, frameBase64), {
+              temperature: 0.2,
+            });
+            return {
+              text: `${plain.text}${packSources.length === 0 ? ' (Note: Live Search/Maps quota 429 on free-tier key.)' : ''}`,
+              sources: packSources,
+              modelUsed: `${plain.modelUsed} (pack-grounded)`,
+            };
+          }
+          throw err;
+        })
+        .then((r) => ({ ...r, latencyMs: Date.now() - groundedStart }));
+
       const [groundedRes, ungroundedRes] = await Promise.all([
-        generateGrounded(ai, groundedContents, {
-          lat: Number(lat),
-          lng: Number(lng),
-          useMaps: true,
-          preferJsonMime: false,
-        }).then((r) => ({ ...r, latencyMs: Date.now() - groundedStart })),
+        groundedPromise,
         ai.models
           .generateContent({
             model: primaryModel,
@@ -349,7 +408,7 @@ Rider Question: ${question}`;
           })
           .catch(() =>
             ai.models.generateContent({
-              model: 'gemini-2.5-flash',
+              model: 'gemini-3.5-flash',
               contents: ungroundedContents as never,
               config: { temperature: 0.7 },
             })
@@ -379,12 +438,36 @@ Rider Question: ${question}`;
     }
 
     const startedAt = Date.now();
-    const groundedRes = await generateGrounded(ai, groundedContents, {
-      lat: Number(lat),
-      lng: Number(lng),
-      useMaps: true,
-      preferJsonMime: false,
-    });
+    let groundedRes: { text: string; sources: ReturnType<typeof extractGroundingSources>; modelUsed: string };
+    try {
+      groundedRes = await generateGrounded(ai, groundedContents, {
+        lat: Number(lat),
+        lng: Number(lng),
+        useMaps: true,
+        preferJsonMime: false,
+      });
+    } catch (err) {
+      if (isQuotaError(err) && Array.isArray(factPack) && factPack.length > 0) {
+        const plain = await generatePlain(
+          ai,
+          buildImageParts(
+            `${groundedPrompt}\n\nNote: Live Search quota 429; constrain strictly to Verified Pack notes above.`,
+            frameBase64
+          ),
+          { temperature: 0.2 }
+        );
+        const packSources = (factPack as Array<{ sourceTitle?: string; sourceUrl?: string }>)
+          .filter((f) => f.sourceUrl?.startsWith('http'))
+          .map((f) => ({
+            title: f.sourceTitle || 'Verified Fact Pack',
+            url: f.sourceUrl as string,
+            kind: 'pack' as const,
+          }));
+        groundedRes = { ...plain, sources: packSources };
+      } else {
+        throw err;
+      }
+    }
 
     res.json({
       receiptsMode: false,
