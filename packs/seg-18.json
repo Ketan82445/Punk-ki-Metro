@@ -1,0 +1,54 @@
+{
+  "segment_id": "seg-18",
+  "from": "Agriculture College",
+  "to": "District Court",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [
+    "Shivaji Nagar"
+  ],
+  "facts": [
+    {
+      "id": "seg-18-f1",
+      "text": {
+        "en": "Inspired by Mahatma Jyotirao Phule's advocacy, Pune's agriculture branch began in 1879 and became an independent College of Agriculture in 1908, with its domed hall opening in 1911.",
+        "hi": "महात्मा ज्योतिराव फुले के प्रयासों से 1879 में शुरू कृषि शिक्षा शाखा 1908 में स्वतंत्र कृषि महाविद्यालय बनी और 1911 में इसका गुंबददार भवन तैयार हुआ।",
+        "mr": "महात्मा जोतीराव फुले यांच्या प्रयत्नांतून १८७९ मध्ये सुरू झालेली कृषी शाखा १९०८ मध्ये स्वतंत्र महाविद्यालय बनली आणि १९११ मध्ये मुख्य घुमटदार इमारत उभी राहिली."
+      },
+      "then_vs_now": "1879 agricultural branch urged by Phule; over a century later a grand heritage campus.",
+      "source_title": "College of Agriculture, Pune - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/College_of_Agriculture,_Pune",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-18-f2",
+      "text": {
+        "en": "Passing closed Pink Line Shivaji Nagar—historically Bhamburda village—lies the 8th-century Rashtrakuta-era monolithic Pataleshwar Cave temple, Pune's oldest man-made structure.",
+        "hi": "बंद शिवाजीनगर स्टेशन (ऐतिहासिक भांबुर्डा गांव) के पास 8वीं सदी की राष्ट्रकूट कालीन पातालेश्वर गुफा है, जो पुणे की सबसे पुरानी मानव-निर्मित संरचना है।",
+        "mr": "बंद असलेल्या शिवाजीनगर स्थानकाजवळ (जुने भांबुर्डा गाव) ८ व्या शतकातील राष्ट्रकूटकालीन पाताळेश्वर लेणी असून ही पुण्यातील सर्वात जुनी मानवनिर्मित वास्तू आहे."
+      },
+      "then_vs_now": "8th-century rock-cut Shiva shrine in Bhamburda village; now surrounded by central Shivajinagar.",
+      "source_title": "Pataleshwar Caves - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pataleshwar_Caves",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-18-f3",
+      "text": {
+        "en": "District Court is Pune Metro's tri-line interchange connecting Pink, Aqua, and 33-meter-deep underground Purple platforms, beside the 1928 judicial complex and Metro Bhavan.",
+        "hi": "डिस्ट्रिक्ट कोर्ट पुणे मेट्रो का त्रि-लाइन इंटरचेंज है जो पिंक, एक्वा और 33 मीटर गहरी अंडरग्राउंड पर्पल लाइन को 1928 के कोर्ट परिसर और मेट्रो भवन से जोड़ता है।",
+        "mr": "जिल्हा न्यायालय हे पिंक, अ‍ॅक्वा आणि ३३ मीटर खोल भूमिगत पर्पल मार्गिकांना जोडणारे प्रमुख इंटरचेंज असून शेजारीच १९२८ ची न्यायालय इमारत व मेट्रो भवन आहे."
+      },
+      "then_vs_now": "1920s colonial court campus near the Mula-Mutha sangam; now Pune's three-line central metro hub.",
+      "source_title": "District Court metro station (Pune) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/District_Court_metro_station_(Pune)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

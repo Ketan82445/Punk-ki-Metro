@@ -1,0 +1,54 @@
+{
+  "segment_id": "seg-17",
+  "from": "Savitribai Phule Pune University (SPPU)",
+  "to": "Agriculture College",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [
+    "Bhosalenagar-RBI"
+  ],
+  "facts": [
+    {
+      "id": "seg-17-f1",
+      "text": {
+        "en": "Established in 1949 across 411 acres in Ganeshkhind, SPPU's iconic main building originally served as the Bombay Governor's monsoon residence.",
+        "hi": "गणेशखिंड में 411 एकड़ में 1949 में स्थापित एसपीपीयू की मुख्य इमारत मूल रूप से बॉम्बे के गवर्नर का मानसून निवास थी।",
+        "mr": "गणेशखिंडमध्ये ४११ एकरांवर १९४९ मध्ये स्थापन झालेल्या पुणे विद्यापीठाची मुख्य इमारत मूळची मुंबईच्या गव्हर्नरांचे पावसाळी निवासस्थान होती."
+      },
+      "then_vs_now": "1860s British Governor House; since June 1949 the headquarters of Savitribai Phule Pune University.",
+      "source_title": "Savitribai Phule Pune University - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Savitribai_Phule_Pune_University",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-17-f2",
+      "text": {
+        "en": "The lavish cost of furnishing SPPU's Governor House in the 1870s even sparked a financial scandal and debate in the British Parliament.",
+        "hi": "1870 के दशक में इस गवर्नर हाउस की भव्य सजावट पर हुए भारी खर्च ने ब्रिटिश संसद में भी राजनीतिक विवाद खड़ा कर दिया था।",
+        "mr": "१८७० च्या दशकात या गव्हर्नर हाऊसच्या भव्य सजावटीवर झालेल्या अफाट खर्चावरून ब्रिटिश संसदेतही वादंग निर्माण झाला होता."
+      },
+      "then_vs_now": "Colonial luxury controversy in London; today a beloved public university heritage symbol.",
+      "source_title": "Know Your City: Pune University Main Building - The Indian Express",
+      "source_url": "https://indianexpress.com/article/cities/pune/know-your-city-pune-university-government-house-british-parliament-7916882/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-17-f3",
+      "text": {
+        "en": "Passing closed Bhosalenagar-RBI, you cross terrain tied to the 5 November 1817 Battle of Khadki between Maratha and British East India forces.",
+        "hi": "बंद भोसलेनगर-आरबीआई स्टेशन से गुजरते हुए आप उस क्षेत्र को पार करते हैं जो 5 नवंबर 1817 के खड़की युद्ध से जुड़ा है।",
+        "mr": "बंद असलेल्या भोसलेनगर-आरबीआय स्थानकावरून पुढे जाताना तुम्ही ५ नोव्हेंबर १८१७ च्या ऐतिहासिक खडकी युद्धाच्या परिसरातून प्रवास करता."
+      },
+      "then_vs_now": "1817 Anglo-Maratha battlefield between Ganeshkhind and Khadki; today a leafy institutional belt with RBI Pune nearby.",
+      "source_title": "Battle of Khadki - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Battle_of_Khadki",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

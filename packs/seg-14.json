@@ -1,0 +1,55 @@
+{
+  "segment_id": "seg-14",
+  "from": "Balewadi Phata",
+  "to": "Aundh",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [
+    "Baner Gaon",
+    "Baner Pashan Link Road"
+  ],
+  "facts": [
+    {
+      "id": "seg-14-f1",
+      "text": {
+        "en": "Your train passes Baner Gaon and Baner Pashan Link Road without stopping yet; Baner's recorded history dates to the 17th-century Kalamkar family.",
+        "hi": "आपकी ट्रेन अभी बिना रुके बाणेर गांव और बाणेर पाषाण लिंक रोड से गुजरती है; बाणेर का इतिहास 17वीं सदी के कलमकर परिवार से जुड़ा है।",
+        "mr": "तुमची ट्रेन सध्या बाणेर गाव आणि बाणेर पाषाण लिंक रोड स्थानकांवर न थांबता पुढे जाते; बाणेरचा इतिहास १७ व्या शतकातील कळमकर घराण्याशी जोडलेला आहे."
+      },
+      "then_vs_now": "17th-century Maratha estate and Varkari tradition; now an IT-residential corridor with two upcoming stops.",
+      "source_title": "Baner - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Baner",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-14-f2",
+      "text": {
+        "en": "Kavaji Kalamkar built the historic Tukai Mata temple atop Baner Hill, today preserved inside the Baner-Pashan Biodiversity Park.",
+        "hi": "कावजी कलमकर ने बाणेर पहाड़ी पर ऐतिहासिक तुकाई माता मंदिर बनवाया था, जो आज बाणेर-पाषाण जैवविविधता पार्क का हिस्सा है।",
+        "mr": "कावजी कळमकर यांनी बाणेर टेकडीवर ऐतिहासिक तुकाई माता मंदिर बांधले; आज ही टेकडी बाणेर-पाषाण जैवविविधता उद्यानाचा भाग आहे."
+      },
+      "then_vs_now": "Village hilltop shrine above agricultural fields; today a protected green biodiversity ridge above high-rises.",
+      "source_title": "Baner - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Baner",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-14-f3",
+      "text": {
+        "en": "Baner sits at an average elevation of 570 meters and is famously known for its long-standing Varkari Parampara and Bhakti Aradhana.",
+        "hi": "समुद्र तल से लगभग 570 मीटर ऊंचाई पर बसा बाणेर सदियों पुरानी वारकरी परंपरा और भक्ति आराधना के लिए प्रसिद्ध है।",
+        "mr": "समुद्रसपाटीपासून सुमारे ५७० मीटर उंचीवर असलेले बाणेर हे आपल्या जुन्या वारकरी परंपरा आणि भक्ती आराधनेसाठी प्रसिद्ध आहे."
+      },
+      "then_vs_now": "Rural village merged into PMC only in recent decades; traditional Varkari roots persist alongside tech offices.",
+      "source_title": "Baner - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Baner",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

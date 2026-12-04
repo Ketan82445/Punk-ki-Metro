@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-09",
+  "from": "Wakad Chowk",
+  "to": "Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium)",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-09-f1",
+      "text": {
+        "en": "Between Wakad Chowk and Balewadi, the Pink Line crosses the Mula River, which forms the boundary between Pimpri-Chinchwad and Pune Municipal Corporations.",
+        "hi": "वाकड चौक और बालेवाड़ी के बीच पिंक लाइन मूला नदी को पार करती है, जो पिंपरी-चिंचवड और पुणे महानगरपालिका की सीमा बनाती है।",
+        "mr": "वाकड चौक आणि बालेवाडी दरम्यान पिंक लाईन मुळा नदी ओलांडते; ही नदी पिंपरी-चिंचवड आणि पुणे महापालिकांची सीमा आहे."
+      },
+      "then_vs_now": "Natural river boundary dividing two civic bodies; now bridged overhead by the elevated metro viaduct.",
+      "source_title": "Mula River (India) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Mula_River_(India)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-09-f2",
+      "text": {
+        "en": "The Mula River is dammed near the Western Ghats at Mulshi Dam before flowing past Wakad and Balewadi to meet the Pawana and Mutha.",
+        "hi": "मूला नदी पर पश्चिमी घाट के पास मुलशी बांध बना है, जिसके बाद यह वाकड और बालेवाड़ी से होकर पवना और मुठा से मिलती है।",
+        "mr": "मुळा नदीवर पश्चिम घाटाजवळ मुळशी धरण बांधलेले असून पुढे ती वाकड-बालेवाडीमार्गे पवना व मुठा नद्यांना मिळते."
+      },
+      "then_vs_now": "Historic Sahyadri-fed waterway supporting villages; now flanked by urban riverfronts and metro piers.",
+      "source_title": "Mula River (India) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Mula_River_(India)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-09-f3",
+      "text": {
+        "en": "Built in 1994 for India's National Games, Shree Shiv Chhatrapati Sports Complex later hosted the 2008 Commonwealth Youth Games and 2019 Khelo India Games.",
+        "hi": "1994 के राष्ट्रीय खेलों के लिए बना श्री शिव छत्रपति स्पोर्ट्स कॉम्प्लेक्स 2008 कॉमनवेल्थ यूथ गेम्स और 2019 खेलो इंडिया का मेजबान रहा है।",
+        "mr": "१९९४ च्या राष्ट्रीय क्रीडा स्पर्धांसाठी उभारलेल्या श्री शिवछत्रपती क्रीडा संकुलात २००८ राष्ट्रकुल युवा स्पर्धा आणि २०१९ खेलो इंडिया स्पर्धा झाल्या."
+      },
+      "then_vs_now": "Rural Mahalunge-Balewadi fields before 1994; turned into Maharashtra's premier multi-sport complex.",
+      "source_title": "Shree Shiv Chhatrapati Sports Complex - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Shree_Shiv_Chhatrapati_Sports_Complex",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-11",
+  "from": "Mitcon Balewadi",
+  "to": "R K Laxman Museum Balewadi",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-11-f1",
+      "text": {
+        "en": "The R. K. Laxman Museum in Balewadi celebrates legendary Indian cartoonist R. K. Laxman, creator of 'The Common Man' and 'You Said It'.",
+        "hi": "बालेवाड़ी स्थित आर. के. लक्ष्मण संग्रहालय भारत के महान कार्टूनिस्ट आर. के. लक्ष्मण को समर्पित है, जिन्होंने 'द कॉमन मैन' की रचना की।",
+        "mr": "बालेवाडी येथील आर. के. लक्ष्मण संग्रहालय हे 'द कॉमन मॅन' चे जनक प्रसिद्ध व्यंगचित्रकार आर. के. लक्ष्मण यांच्या कार्याला समर्पित आहे."
+      },
+      "then_vs_now": "A quiet suburban lane in Balewadi now houses a dedicated cultural museum for India's iconic cartoonist.",
+      "source_title": "R. K. Laxman Museum",
+      "source_url": "https://www.rklaxmanmuseum.com/about-9",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-11-f2",
+      "text": {
+        "en": "Born in Mysore in 1921, R. K. Laxman illustrated his brother R. K. Narayan's Malgudi stories before launching 'You Said It' in 1951.",
+        "hi": "1921 में मैसूर में जन्मे आर. के. लक्ष्मण ने अपने भाई आर. के. नारायण की मालगुडी कहानियों के चित्र बनाए और 1951 में 'यू सेड इट' शुरू किया।",
+        "mr": "१९२१ मध्ये म्हैसूर येथे जन्मलेल्या आर. के. लक्ष्मण यांनी बंधू आर. के. नारायण यांच्या मालगुडी कथांची चित्रे काढली आणि १९५१ मध्ये 'यू सेड इट' सुरू केले."
+      },
+      "then_vs_now": "Newspaper ink cartoons from 1951 preserved today in miniature Malgudi dioramas and audio-visual exhibits.",
+      "source_title": "R. K. Laxman - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/R._K._Laxman",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-11-f3",
+      "text": {
+        "en": "The Balewadi–Baner corridor links Hinjawadi IT traffic with central Pune along the Katraj–Dehu Road and Baner Road transit spine.",
+        "hi": "बालेवाड़ी-बाणेर कॉरिडोर कात्रज-देहू रोड और बाणेर रोड के जरिए हिंजवडी आईटी यातायात को मध्य पुणे से जोड़ता है।",
+        "mr": "बालेवाडी-बाणेर मार्ग कात्रज-देहू रोड आणि बाणेर रस्त्याद्वारे हिंजवडीतील वाहतूक मध्य पुण्याशी जोडतो."
+      },
+      "then_vs_now": "Once served only by sparse PMPML buses; now served directly by elevated Line 3 stations.",
+      "source_title": "Balewadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Balewadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

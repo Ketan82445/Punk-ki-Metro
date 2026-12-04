@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-07",
+  "from": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk (Hinjawadi)",
+  "to": "Hinjawadi Phase I",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-07-f1",
+      "text": {
+        "en": "Hinjawadi Phase 1 was the earliest section of Rajiv Gandhi Infotech Park, launching Pune's late-1990s software campus boom near NH-48.",
+        "hi": "हिंजवडी फेज 1 राजीव गांधी इन्फोटेक पार्क का सबसे पहला हिस्सा था, जिसने 1990 के दशक के अंत में एनएच-48 के पास आईटी बूम शुरू किया।",
+        "mr": "हिंजवडी फेज १ हा राजीव गांधी इन्फोटेक पार्कचा पहिला टप्पा होता, ज्यामुळे १९९० च्या दशकाच्या शेवटी एनएच-४८ जवळ आयटी क्षेत्राची भरभराट सुरू झाली."
+      },
+      "then_vs_now": "Barren roadside fields in 1998; became the pioneer anchor of Pune's IT revolution.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-07-f2",
+      "text": {
+        "en": "MIDC designed Rajiv Gandhi Infotech Park not only for offices, but with earmarked residential, educational, and utility zones across phases.",
+        "hi": "एमआईडीसी ने राजीव गांधी इन्फोटेक पार्क को केवल दफ्तरों के लिए नहीं, बल्कि आवास, शिक्षा और बुनियादी सुविधाओं के साथ बसाया।",
+        "mr": "एमआयडीसीने राजीव गांधी इन्फोटेक पार्कची रचना केवळ कार्यालयांसाठी न करता निवास, शिक्षण आणि नागरी सुविधांसह केली."
+      },
+      "then_vs_now": "Rural Mulshi outskirts transformed into a self-contained industrial-residential township.",
+      "source_title": "About RGIP - Hinjawadi Industries Association",
+      "source_url": "https://hiapune.in/about-rgip.html",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-07-f3",
+      "text": {
+        "en": "The Tata Realty–Siemens consortium was awarded the Line 3 DBFOT contract on 3 October 2018 to build and operate Puneri Metro.",
+        "hi": "टाटा रियल्टी और सीमेंस के कंसोर्टियम को 3 अक्टूबर 2018 को पुणेरी मेट्रो के निर्माण और संचालन का डीबीएफओटी अनुबंध मिला था।",
+        "mr": "टाटा रियल्टी आणि सिमेन्स समूहाला ३ ऑक्टोबर २०१८ रोजी पुणेरी मेट्रोच्या बांधकाम व संचालनाचा डीबीएफओटी करार मिळाला होता."
+      },
+      "then_vs_now": "From 2018 PPP contract award to commercial service carrying tens of thousands daily.",
+      "source_title": "Pink Line (Pune Metro) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pink_Line_(Pune_Metro)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

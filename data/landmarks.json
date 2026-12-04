@@ -1,0 +1,41 @@
+{
+  "purpose": "Opening parallax skyline landmarks for PETH",
+  "landmarks": [
+    {
+      "id": "shaniwar_wada",
+      "name": "Shaniwar Wada",
+      "fact": "Built in 1732, Shaniwar Wada served as the fortified palace and seat of the Maratha Peshwas until 1818 before an 1828 fire destroyed most of the inner structures.",
+      "source_url": "https://en.wikipedia.org/wiki/Shaniwar_Wada"
+    },
+    {
+      "id": "dagdusheth_ganpati",
+      "name": "Dagdusheth Ganpati",
+      "fact": "Shrimant Dagadusheth Halwai Ganapati Temple in central Pune is one of Maharashtra's most revered Ganesha shrines, drawing over one hundred thousand devotees annually and anchoring Pune's public Ganeshotsav.",
+      "source_url": "https://en.wikipedia.org/wiki/Dagadusheth_Halwai_Ganapati_Temple"
+    },
+    {
+      "id": "sppu_main_building",
+      "name": "SPPU Main Building",
+      "fact": "Originating in the 1860s as the monsoon Governor House of Bombay, the Gothic stone landmark in Ganeshkhind became the headquarters of Savitribai Phule Pune University in 1949 across a 411-acre campus.",
+      "source_url": "https://en.wikipedia.org/wiki/Savitribai_Phule_Pune_University"
+    },
+    {
+      "id": "aga_khan_palace",
+      "name": "Aga Khan Palace",
+      "fact": "Built in Pune by Sultan Muhammed Shah Aga Khan III, the historic palace stands as an iconic architectural monument and national memorial of India's freedom movement.",
+      "source_url": "https://en.wikipedia.org/wiki/Aga_Khan_Palace"
+    },
+    {
+      "id": "sinhagad_fort",
+      "name": "Sinhagad Fort",
+      "fact": "Standing 28 km southwest of Pune, the ancient hill fortress—formerly Kondhana—saw the legendary 1670 Battle of Sinhagad and crowns one of the highest peaks around the city.",
+      "source_url": "https://en.wikipedia.org/wiki/Sinhagad"
+    },
+    {
+      "id": "district_court",
+      "name": "District Court / Civil Court",
+      "fact": "Opened in 2023 beside the 1928 Pune District Court heritage complex, District Court Metro Station is Pune's tri-line interchange linking the Pink, Aqua, and 33-meter-deep underground Purple lines.",
+      "source_url": "https://en.wikipedia.org/wiki/District_Court_metro_station_(Pune)"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-05",
+  "from": "Hinjawadi Phase II Circle I",
+  "to": "Padmabhushan Chowk",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-05-f1",
+      "text": {
+        "en": "Hinjawadi's original local spelling ends with 'a', though 'Hinjewadi' remains widely used on older signs and commuter maps.",
+        "hi": "हिंजवडी की मूल स्थानीय वर्तनी में 'व' आता है, हालांकि पुराने साइनबोर्ड और नक्शों पर 'हिंजेवाडी' भी प्रचलित है।",
+        "mr": "या गावाचे मूळ स्थानिक नाव 'हिंजवडी' असे असले तरी अनेक जुन्या नकाशांवर आणि फलकांवर 'हिंजेवाडी' असेही लिहिले जाते."
+      },
+      "then_vs_now": "Gram panchayat spelling 'Hinjawadi' vs popular metro-era variations along the corridor.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-05-f2",
+      "text": {
+        "en": "The Hinjawadi Industries Association coordinates civic, traffic, and infrastructure upgrades alongside MIDC and PMRDA across the tech park.",
+        "hi": "हिंजवडी इंडस्ट्रीज एसोसिएशन पूरे टेक पार्क में नागरिक सुविधाओं, यातायात और बुनियादी ढांचे के लिए एमआईडीसी और पीएमआरडीए के साथ काम करता है।",
+        "mr": "हिंजवडी इंडस्ट्रीज असोसिएशन संपूर्ण आयटी पार्कमधील वाहतूक आणि नागरी सुविधांसाठी एमआयडीसी व पीएमआरडीएसोबत समन्वय साधते."
+      },
+      "then_vs_now": "Ad-hoc industrial estate coordination earlier; structured multi-agency park governance today.",
+      "source_title": "About RGIP - Hinjawadi Industries Association",
+      "source_url": "https://hiapune.in/about-rgip.html",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-05-f3",
+      "text": {
+        "en": "Puneri Metro trains on Line 3 run from 6:00 AM onward, with peak-hour headways planned around six minutes between Hinjawadi and central Pune.",
+        "hi": "लाइन 3 पर पुणेरी मेट्रो ट्रेनें सुबह 6 बजे से चलती हैं, और पीक आवर्स में हर 6 मिनट पर सेवा उपलब्ध है।",
+        "mr": "लाईन ३ वरील पुणेरी मेट्रो सेवा सकाळी ६ वाजल्यापासून सुरू होते आणि गर्दीच्या वेळेत दर ६ मिनिटांनी धावते."
+      },
+      "then_vs_now": "Hour-long highway gridlocks before November 2026; predictable 6-to-12-minute metro intervals now.",
+      "source_title": "Pune Metro Line 3 Starts November 4 - Pune Mirror",
+      "source_url": "https://punemirror.com/city/pune/pune-metro-line-3-opening-november-4-timings-stations/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

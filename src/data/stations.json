@@ -1,0 +1,1614 @@
+[
+  {
+    "id": "maan_megapolis_circle",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 1
+    },
+    "name": {
+      "en": "Maan (Megapolis Circle)",
+      "hi": "मान (मेगापोलिस सर्कल)",
+      "mr": "मान (मेगापोलिस सर्कल)"
+    },
+    "lat": 18.581249,
+    "lng": 73.684431,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Megapolis Township",
+      "Exit B - Hinjawadi Phase 3 Tech Parks"
+    ],
+    "nearbyLandmark": {
+      "en": "Megapolis Township & Hinjawadi Phase 3",
+      "hi": "Megapolis Township & Hinjawadi Phase 3",
+      "mr": "Megapolis Township & Hinjawadi Phase 3"
+    },
+    "tier": 1
+  },
+  {
+    "id": "maan_midc_circle_phase_2",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 2
+    },
+    "name": {
+      "en": "Maan MIDC Circle Phase II",
+      "hi": "मान एमआईडीसी सर्कल फेज II",
+      "mr": "मान एमआयडीसी सर्कल फेज २"
+    },
+    "lat": 18.586279,
+    "lng": 73.697446,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - MIDC Phase 2 Main Road",
+      "Exit B - Quadron Business Park"
+    ],
+    "nearbyLandmark": {
+      "en": "MIDC Rajiv Gandhi Infotech Park Phase 2",
+      "hi": "MIDC Rajiv Gandhi Infotech Park Phase 2",
+      "mr": "MIDC Rajiv Gandhi Infotech Park Phase 2"
+    },
+    "tier": 1
+  },
+  {
+    "id": "maan_bus_depot",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 3
+    },
+    "name": {
+      "en": "Maan Bus Depot",
+      "hi": "मान बस डिपो",
+      "mr": "मान बस डेपो"
+    },
+    "lat": 18.588102,
+    "lng": 73.702895,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - PMPML Maan Bus Depot",
+      "Exit B - Metro Car Shed Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Maan PMPML Bus Depot & Pink Line Metro Car Shed",
+      "hi": "Maan PMPML Bus Depot & Pink Line Metro Car Shed",
+      "mr": "Maan PMPML Bus Depot & Pink Line Metro Car Shed"
+    },
+    "tier": 1
+  },
+  {
+    "id": "hinjawadi_phase_2_circle_2",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 4
+    },
+    "name": {
+      "en": "Hinjawadi Phase II Circle II",
+      "hi": "हिंजवडी फेज II सर्कल II",
+      "mr": "हिंजवडी फेज २ सर्कल २"
+    },
+    "lat": 18.597229,
+    "lng": 73.711333,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Infosys Phase 2 Gate",
+      "Exit B - Marunji Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Infosys Phase 2 Campus",
+      "hi": "Infosys Phase 2 Campus",
+      "mr": "Infosys Phase 2 Campus"
+    },
+    "tier": 1
+  },
+  {
+    "id": "hinjawadi_phase_2_circle_1",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 5
+    },
+    "name": {
+      "en": "Hinjawadi Phase II Circle I",
+      "hi": "हिंजवडी फेज II सर्कल I",
+      "mr": "हिंजवडी फेज २ सर्कल १"
+    },
+    "lat": 18.596706,
+    "lng": 73.718099,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Wipro Circle",
+      "Exit B - Phase 2 IT Park Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Wipro Circle, Hinjawadi Phase 2",
+      "hi": "Wipro Circle, Hinjawadi Phase 2",
+      "mr": "Wipro Circle, Hinjawadi Phase 2"
+    },
+    "tier": 1
+  },
+  {
+    "id": "padmabhushan_chowk",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 6
+    },
+    "name": {
+      "en": "Padmabhushan Chowk",
+      "hi": "पद्मभूषण चौक",
+      "mr": "पद्मभूषण चौक"
+    },
+    "lat": 18.59445,
+    "lng": 73.7278,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Hinjawadi Main Road West",
+      "Exit B - Phase 1-2 Connector"
+    ],
+    "nearbyLandmark": {
+      "en": "Hinjawadi Phase 1-2 Commercial Stretch",
+      "hi": "Hinjawadi Phase 1-2 Commercial Stretch",
+      "mr": "Hinjawadi Phase 1-2 Commercial Stretch"
+    },
+    "tier": 1
+  },
+  {
+    "id": "shivaji_maharaj_chowk_hinjawadi",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 7
+    },
+    "name": {
+      "en": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk (Hinjawadi)",
+      "hi": "श्री शिव छत्रपति शिवाजी महाराज चौक (हिंजवडी)",
+      "mr": "श्री शिवछत्रपती शिवाजी महाराज चौक (हिंजवडी)"
+    },
+    "lat": 18.592393,
+    "lng": 73.737349,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Shivaji Chowk Hinjawadi",
+      "Exit B - Dange Chowk Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Hinjawadi Shivaji Chowk",
+      "hi": "Hinjawadi Shivaji Chowk",
+      "mr": "Hinjawadi Shivaji Chowk"
+    },
+    "tier": 1
+  },
+  {
+    "id": "hinjawadi_phase_1",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 8
+    },
+    "name": {
+      "en": "Hinjawadi Phase I",
+      "hi": "हिंजवडी फेज I",
+      "mr": "हिंजवडी फेज १"
+    },
+    "lat": 18.591033,
+    "lng": 73.7465,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Infosys Phase 1 Road",
+      "Exit B - NH-48 Service Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Rajiv Gandhi Infotech Park Phase 1",
+      "hi": "Rajiv Gandhi Infotech Park Phase 1",
+      "mr": "Rajiv Gandhi Infotech Park Phase 1"
+    },
+    "tier": 1
+  },
+  {
+    "id": "wakad_chowk",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 9
+    },
+    "name": {
+      "en": "Wakad Chowk",
+      "hi": "वाकड चौक",
+      "mr": "वाकड चौक"
+    },
+    "lat": 18.592447,
+    "lng": 73.761619,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Mumbai-Pune Highway (NH-48)",
+      "Exit B - Wakad BRT Terminal"
+    ],
+    "nearbyLandmark": {
+      "en": "Wakad Chowk & Mula River Crossing",
+      "hi": "Wakad Chowk & Mula River Crossing",
+      "mr": "Wakad Chowk & Mula River Crossing"
+    },
+    "tier": 1
+  },
+  {
+    "id": "balewadi_stadium",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 10
+    },
+    "name": {
+      "en": "Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium)",
+      "hi": "श्री शिव छत्रपति स्पोर्ट्स कॉम्प्लेक्स (बालेवाड़ी स्टेडियम)",
+      "mr": "श्री शिवछत्रपती क्रीडा संकुल (बालेवाडी स्टेडियम)"
+    },
+    "lat": 18.574742,
+    "lng": 73.763858,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Balewadi Stadium Main Gate",
+      "Exit B - Mahalunge Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+      "hi": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+      "mr": "Shree Shiv Chhatrapati Sports Complex, Mahalunge"
+    },
+    "tier": 1
+  },
+  {
+    "id": "mitcon_balewadi",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 11
+    },
+    "name": {
+      "en": "Mitcon Balewadi",
+      "hi": "मिटकॉन बालेवाड़ी",
+      "mr": "मिटकॉन बालेवाडी"
+    },
+    "lat": 18.575602,
+    "lng": 73.765907,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - MITCON Campus",
+      "Exit B - Balewadi Stadium East"
+    ],
+    "nearbyLandmark": {
+      "en": "MITCON Institute of Management",
+      "hi": "MITCON Institute of Management",
+      "mr": "MITCON Institute of Management"
+    },
+    "tier": 1
+  },
+  {
+    "id": "rk_laxman_museum_balewadi",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 12
+    },
+    "name": {
+      "en": "R K Laxman Museum Balewadi",
+      "hi": "आर. के. लक्ष्मण संग्रहालय बालेवाड़ी",
+      "mr": "आर. के. लक्ष्मण संग्रहालय बालेवाडी"
+    },
+    "lat": 18.570425,
+    "lng": 73.768467,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Laxman Nagar",
+      "Exit B - Balewadi Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "R. K. Laxman Museum",
+      "hi": "R. K. Laxman Museum",
+      "mr": "R. K. Laxman Museum"
+    },
+    "tier": 1
+  },
+  {
+    "id": "balewadi_high_street",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 13
+    },
+    "name": {
+      "en": "Balewadi High Street",
+      "hi": "बालेवाड़ी हाई स्ट्रीट",
+      "mr": "बालेवाडी हाय स्ट्रीट"
+    },
+    "lat": 18.570719,
+    "lng": 73.774308,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - High Street Promenade",
+      "Exit B - Panchshil Business Park"
+    ],
+    "nearbyLandmark": {
+      "en": "Balewadi High Street",
+      "hi": "Balewadi High Street",
+      "mr": "Balewadi High Street"
+    },
+    "tier": 1
+  },
+  {
+    "id": "balewadi_phata",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 14
+    },
+    "name": {
+      "en": "Balewadi Phata",
+      "hi": "बालेवाड़ी फाटा",
+      "mr": "बालेवाडी फाटा"
+    },
+    "lat": 18.564184,
+    "lng": 73.779771,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Baner Road West",
+      "Exit B - Balewadi Phata Chowk"
+    ],
+    "nearbyLandmark": {
+      "en": "Balewadi Phata Junction & Ramnadi",
+      "hi": "Balewadi Phata Junction & Ramnadi",
+      "mr": "Balewadi Phata Junction & Ramnadi"
+    },
+    "tier": 1
+  },
+  {
+    "id": "baner_gaon",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 15
+    },
+    "name": {
+      "en": "Baner Gaon",
+      "hi": "बाणेर गांव",
+      "mr": "बाणेर गाव"
+    },
+    "lat": 18.559973,
+    "lng": 73.787518,
+    "status": "closed_passthrough",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Main Station Exit"
+    ],
+    "nearbyLandmark": {
+      "en": "Baner Gaon & Tukai Mata Hill (Baner Hill)",
+      "hi": "Baner Gaon & Tukai Mata Hill (Baner Hill)",
+      "mr": "Baner Gaon & Tukai Mata Hill (Baner Hill)"
+    },
+    "tier": 1
+  },
+  {
+    "id": "baner_pashan_link_road",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 16
+    },
+    "name": {
+      "en": "Baner Pashan Link Road",
+      "hi": "बाणेर पाषाण लिंक रोड",
+      "mr": "बाणेर पाषाण लिंक रोड"
+    },
+    "lat": 18.553897,
+    "lng": 73.797342,
+    "status": "closed_passthrough",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Main Station Exit"
+    ],
+    "nearbyLandmark": {
+      "en": "Baner-Pashan Biodiversity Park",
+      "hi": "Baner-Pashan Biodiversity Park",
+      "mr": "Baner-Pashan Biodiversity Park"
+    },
+    "tier": 1
+  },
+  {
+    "id": "aundh",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 17
+    },
+    "name": {
+      "en": "Aundh",
+      "hi": "औंध",
+      "mr": "औंध"
+    },
+    "lat": 18.560583,
+    "lng": 73.809218,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Parihar Chowk / Westend Mall",
+      "Exit B - Bremen Chowk / Sindh Society"
+    ],
+    "nearbyLandmark": {
+      "en": "Aundh (Parihar Chowk & Sindh Society)",
+      "hi": "Aundh (Parihar Chowk & Sindh Society)",
+      "mr": "Aundh (Parihar Chowk & Sindh Society)"
+    },
+    "tier": 1
+  },
+  {
+    "id": "sakal_nagar",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 18
+    },
+    "name": {
+      "en": "Sakal Nagar",
+      "hi": "सकल नगर",
+      "mr": "सकल नगर"
+    },
+    "lat": 18.546325,
+    "lng": 73.819665,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Sakal Nagar / Baner Road",
+      "Exit B - Senapati Bapat Road Link"
+    ],
+    "nearbyLandmark": {
+      "en": "Chaturshringi Temple & Pashan Lake",
+      "hi": "Chaturshringi Temple & Pashan Lake",
+      "mr": "Chaturshringi Temple & Pashan Lake"
+    },
+    "tier": 1
+  },
+  {
+    "id": "sppu",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 19
+    },
+    "name": {
+      "en": "Savitribai Phule Pune University (SPPU)",
+      "hi": "सावित्रीबाई फुले पुणे विश्वविद्यालय (एसपीपीयू)",
+      "mr": "सावित्रीबाई फुले पुणे विद्यापीठ (एसपीपीयू)"
+    },
+    "lat": 18.548041,
+    "lng": 73.827269,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - SPPU Main Gate",
+      "Exit B - University Chowk / Ganeshkhind Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Savitribai Phule Pune University Main Building",
+      "hi": "Savitribai Phule Pune University Main Building",
+      "mr": "Savitribai Phule Pune University Main Building"
+    },
+    "tier": 1
+  },
+  {
+    "id": "bhosalenagar_rbi",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 20
+    },
+    "name": {
+      "en": "Bhosalenagar-RBI",
+      "hi": "भोसलेनगर-आरबीआई",
+      "mr": "भोसलेनगर-आरबीआय"
+    },
+    "lat": 18.536371,
+    "lng": 73.836692,
+    "status": "closed_passthrough",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Main Station Exit"
+    ],
+    "nearbyLandmark": {
+      "en": "Reserve Bank of India (RBI) Pune & Range Hills",
+      "hi": "Reserve Bank of India (RBI) Pune & Range Hills",
+      "mr": "Reserve Bank of India (RBI) Pune & Range Hills"
+    },
+    "tier": 1
+  },
+  {
+    "id": "agriculture_college",
+    "lineIds": [
+      "pink"
+    ],
+    "orderByLine": {
+      "pink": 21
+    },
+    "name": {
+      "en": "Agriculture College",
+      "hi": "कृषि महाविद्यालय",
+      "mr": "कृषी महाविद्यालय"
+    },
+    "lat": 18.53198,
+    "lng": 73.844666,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - College of Agriculture Campus",
+      "Exit B - Sinchan Bhavan / Ganeshkhind Road"
+    ],
+    "nearbyLandmark": {
+      "en": "College of Agriculture Heritage Building (1911)",
+      "hi": "College of Agriculture Heritage Building (1911)",
+      "mr": "College of Agriculture Heritage Building (1911)"
+    },
+    "tier": 1
+  },
+  {
+    "id": "shivaji_nagar",
+    "lineIds": [
+      "pink",
+      "purple"
+    ],
+    "orderByLine": {
+      "pink": 22,
+      "purple": 10
+    },
+    "name": {
+      "en": "Shivaji Nagar",
+      "hi": "शिवाजीनगर",
+      "mr": "शिवाजीनगर"
+    },
+    "lat": 18.532591,
+    "lng": 73.851311,
+    "status": "open",
+    "elevated": false,
+    "interchangeLines": [
+      "pink",
+      "purple"
+    ],
+    "exits": [
+      "Main Station Exit"
+    ],
+    "nearbyLandmark": {
+      "en": "Shivajinagar Railway Station & Pataleshwar Caves",
+      "hi": "Shivajinagar Railway Station & Pataleshwar Caves",
+      "mr": "Shivajinagar Railway Station & Pataleshwar Caves"
+    },
+    "tier": 1
+  },
+  {
+    "id": "district_court",
+    "lineIds": [
+      "pink",
+      "purple",
+      "aqua"
+    ],
+    "orderByLine": {
+      "pink": 23,
+      "purple": 11,
+      "aqua": 9
+    },
+    "name": {
+      "en": "District Court",
+      "hi": "डिस्ट्रिक्ट कोर्ट (जिला न्यायालय)",
+      "mr": "जिल्हा न्यायालय"
+    },
+    "lat": 18.528422,
+    "lng": 73.855984,
+    "status": "open",
+    "elevated": false,
+    "interchangeLines": [
+      "pink",
+      "purple",
+      "aqua"
+    ],
+    "exits": [
+      "Exit A - Pune District & Sessions Court",
+      "Exit B - Metro Bhavan / Mutha Riverfront",
+      "Exit C - Purple & Aqua Line Interchange Concourse"
+    ],
+    "nearbyLandmark": {
+      "en": "Pune District Court Heritage Building & Metro Bhavan",
+      "hi": "Pune District Court Heritage Building & Metro Bhavan",
+      "mr": "Pune District Court Heritage Building & Metro Bhavan"
+    },
+    "tier": 1
+  },
+  {
+    "id": "pcmc_bhavan",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 1
+    },
+    "name": {
+      "en": "PCMC Bhavan",
+      "hi": "पीसीएमसी भवन",
+      "mr": "पीसीएमसी भवन"
+    },
+    "lat": 18.6298,
+    "lng": 73.7997,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Pimpri-Chinchwad Municipal HQ",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Pimpri-Chinchwad Municipal HQ",
+      "hi": "Pimpri-Chinchwad Municipal HQ",
+      "mr": "Pimpri-Chinchwad Municipal HQ"
+    },
+    "tier": 2
+  },
+  {
+    "id": "sant_tukaram_nagar",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 2
+    },
+    "name": {
+      "en": "Sant Tukaram Nagar",
+      "hi": "संत तुकाराम नगर",
+      "mr": "संत तुकाराम नगर"
+    },
+    "lat": 18.6221,
+    "lng": 73.8054,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - YCM Hospital & Vallabhnagar",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "YCM Hospital & Vallabhnagar",
+      "hi": "YCM Hospital & Vallabhnagar",
+      "mr": "YCM Hospital & Vallabhnagar"
+    },
+    "tier": 2
+  },
+  {
+    "id": "bhosari_nashik_phata",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 3
+    },
+    "name": {
+      "en": "Bhosari (Nashik Phata)",
+      "hi": "भोसरी (नासिक फाटा)",
+      "mr": "भोसरी (नाशिक फाटा)"
+    },
+    "lat": 18.6095,
+    "lng": 73.8205,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Nashik Phata Flyover",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Nashik Phata Flyover",
+      "hi": "Nashik Phata Flyover",
+      "mr": "Nashik Phata Flyover"
+    },
+    "tier": 2
+  },
+  {
+    "id": "kasarwadi",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 4
+    },
+    "name": {
+      "en": "Kasarwadi",
+      "hi": "कासारवाड़ी",
+      "mr": "कासारवाडी"
+    },
+    "lat": 18.5993,
+    "lng": 73.824,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Kasarwadi Suburban Rail",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Kasarwadi Suburban Rail",
+      "hi": "Kasarwadi Suburban Rail",
+      "mr": "Kasarwadi Suburban Rail"
+    },
+    "tier": 2
+  },
+  {
+    "id": "phugewadi",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 5
+    },
+    "name": {
+      "en": "Phugewadi",
+      "hi": "फुगेवाड़ी",
+      "mr": "फुगेवाडी"
+    },
+    "lat": 18.5907,
+    "lng": 73.8286,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Old Pune-Mumbai Highway",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Old Pune-Mumbai Highway",
+      "hi": "Old Pune-Mumbai Highway",
+      "mr": "Old Pune-Mumbai Highway"
+    },
+    "tier": 2
+  },
+  {
+    "id": "dapodi",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 6
+    },
+    "name": {
+      "en": "Dapodi",
+      "hi": "दापोडी",
+      "mr": "दापोडी"
+    },
+    "lat": 18.5815,
+    "lng": 73.8316,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Pavna River Bridge",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Pavna River Bridge",
+      "hi": "Pavna River Bridge",
+      "mr": "Pavna River Bridge"
+    },
+    "tier": 2
+  },
+  {
+    "id": "bopodi",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 7
+    },
+    "name": {
+      "en": "Bopodi",
+      "hi": "बोपोडी",
+      "mr": "बोपोडी"
+    },
+    "lat": 18.5718,
+    "lng": 73.8373,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Mula River Crossing",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Mula River Crossing",
+      "hi": "Mula River Crossing",
+      "mr": "Mula River Crossing"
+    },
+    "tier": 2
+  },
+  {
+    "id": "khadki",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 8
+    },
+    "name": {
+      "en": "Khadki",
+      "hi": "खड़की",
+      "mr": "खडकी"
+    },
+    "lat": 18.563,
+    "lng": 73.8442,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Khadki Cantonment & Rail",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Khadki Cantonment & Rail",
+      "hi": "Khadki Cantonment & Rail",
+      "mr": "Khadki Cantonment & Rail"
+    },
+    "tier": 2
+  },
+  {
+    "id": "range_hill",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 9
+    },
+    "name": {
+      "en": "Range Hill",
+      "hi": "रेंज हिल",
+      "mr": "रेंज हिल"
+    },
+    "lat": 18.5501,
+    "lng": 73.8434,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Range Hill Metro Depot",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Range Hill Metro Depot",
+      "hi": "Range Hill Metro Depot",
+      "mr": "Range Hill Metro Depot"
+    },
+    "tier": 2
+  },
+  {
+    "id": "kasba_peth",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 12
+    },
+    "name": {
+      "en": "Kasba Peth - Budhwar Peth",
+      "hi": "कसबा पेठ - बुधवार पेठ",
+      "mr": "कसबा पेठ - बुधवार पेठ"
+    },
+    "lat": 18.5194,
+    "lng": 73.8576,
+    "status": "open",
+    "elevated": false,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Shaniwar Wada & Kasba Ganpati",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Shaniwar Wada & Kasba Ganpati",
+      "hi": "Shaniwar Wada & Kasba Ganpati",
+      "mr": "Shaniwar Wada & Kasba Ganpati"
+    },
+    "tier": 2
+  },
+  {
+    "id": "mahatma_phule_mandai",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 13
+    },
+    "name": {
+      "en": "Mahatma Phule Mandai",
+      "hi": "महात्मा फुले मंडई",
+      "mr": "महात्मा फुले मंडई"
+    },
+    "lat": 18.5117,
+    "lng": 73.8559,
+    "status": "open",
+    "elevated": false,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Historic Gothic Mandai Market & Dagdusheth",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Historic Gothic Mandai Market & Dagdusheth",
+      "hi": "Historic Gothic Mandai Market & Dagdusheth",
+      "mr": "Historic Gothic Mandai Market & Dagdusheth"
+    },
+    "tier": 2
+  },
+  {
+    "id": "swargate",
+    "lineIds": [
+      "purple"
+    ],
+    "orderByLine": {
+      "purple": 14
+    },
+    "name": {
+      "en": "Swargate",
+      "hi": "स्वारगेट",
+      "mr": "स्वारगेट"
+    },
+    "lat": 18.5018,
+    "lng": 73.8636,
+    "status": "open",
+    "elevated": false,
+    "interchangeLines": [
+      "purple",
+      "orange"
+    ],
+    "exits": [
+      "Exit A - Swargate Multimodal Bus & Metro Hub",
+      "Exit B - Main Road"
+    ],
+    "nearbyLandmark": {
+      "en": "Swargate Multimodal Bus & Metro Hub",
+      "hi": "Swargate Multimodal Bus & Metro Hub",
+      "mr": "Swargate Multimodal Bus & Metro Hub"
+    },
+    "tier": 2
+  },
+  {
+    "id": "vanaz",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 1
+    },
+    "name": {
+      "en": "Vanaz",
+      "hi": "वनाज़",
+      "mr": "वनाझ"
+    },
+    "lat": 18.5105,
+    "lng": 73.8065,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Kothrud Paud Road & Hill View Depot",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Kothrud Paud Road & Hill View Depot",
+      "hi": "Kothrud Paud Road & Hill View Depot",
+      "mr": "Kothrud Paud Road & Hill View Depot"
+    },
+    "tier": 2
+  },
+  {
+    "id": "anand_nagar",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 2
+    },
+    "name": {
+      "en": "Anand Nagar",
+      "hi": "आनंद नगर",
+      "mr": "आनंद नगर"
+    },
+    "lat": 18.5085,
+    "lng": 73.8165,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Anand Nagar Residential Hub",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Anand Nagar Residential Hub",
+      "hi": "Anand Nagar Residential Hub",
+      "mr": "Anand Nagar Residential Hub"
+    },
+    "tier": 2
+  },
+  {
+    "id": "ideal_colony",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 3
+    },
+    "name": {
+      "en": "Ideal Colony",
+      "hi": "आइडियल कॉलोनी",
+      "mr": "आयडियल कॉलनी"
+    },
+    "lat": 18.5078,
+    "lng": 73.8243,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - MIT / Paud Road",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "MIT / Paud Road",
+      "hi": "MIT / Paud Road",
+      "mr": "MIT / Paud Road"
+    },
+    "tier": 2
+  },
+  {
+    "id": "nal_stop",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 4
+    },
+    "name": {
+      "en": "Nal Stop",
+      "hi": "नल स्टॉप",
+      "mr": "नल स्टॉप"
+    },
+    "lat": 18.5084,
+    "lng": 73.8329,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [
+      "aqua",
+      "orange"
+    ],
+    "exits": [
+      "Exit A - Karve Road & Upcoming Orange Interchange",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Karve Road & Upcoming Orange Interchange",
+      "hi": "Karve Road & Upcoming Orange Interchange",
+      "mr": "Karve Road & Upcoming Orange Interchange"
+    },
+    "tier": 2
+  },
+  {
+    "id": "garware_college",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 5
+    },
+    "name": {
+      "en": "Garware College",
+      "hi": "गरवारे कॉलेज",
+      "mr": "गरवारे कॉलेज"
+    },
+    "lat": 18.5112,
+    "lng": 73.8398,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - MES Garware College Campus",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "MES Garware College Campus",
+      "hi": "MES Garware College Campus",
+      "mr": "MES Garware College Campus"
+    },
+    "tier": 2
+  },
+  {
+    "id": "deccan_gymkhana",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 6
+    },
+    "name": {
+      "en": "Deccan Gymkhana",
+      "hi": "डेक्कन जिमखाना",
+      "mr": "डेक्कन जिमखाना"
+    },
+    "lat": 18.5159,
+    "lng": 73.8437,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Fergusson College & Goodluck Chowk",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Fergusson College & Goodluck Chowk",
+      "hi": "Fergusson College & Goodluck Chowk",
+      "mr": "Fergusson College & Goodluck Chowk"
+    },
+    "tier": 2
+  },
+  {
+    "id": "sambhaji_udyan",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 7
+    },
+    "name": {
+      "en": "Chhatrapati Sambhaji Udyan",
+      "hi": "छत्रपति संभाजी उद्यान",
+      "mr": "छत्रपती संभाजी उद्यान"
+    },
+    "lat": 18.5193,
+    "lng": 73.8473,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Jangli Maharaj Road & Mutha Riverbank",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Jangli Maharaj Road & Mutha Riverbank",
+      "hi": "Jangli Maharaj Road & Mutha Riverbank",
+      "mr": "Jangli Maharaj Road & Mutha Riverbank"
+    },
+    "tier": 2
+  },
+  {
+    "id": "pmc_bhavan",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 8
+    },
+    "name": {
+      "en": "PMC Bhavan",
+      "hi": "पीएमसी भवन",
+      "mr": "पीएमसी भवन"
+    },
+    "lat": 18.5236,
+    "lng": 73.8529,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Pune Municipal Corporation & Congress Bhavan",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Pune Municipal Corporation & Congress Bhavan",
+      "hi": "Pune Municipal Corporation & Congress Bhavan",
+      "mr": "Pune Municipal Corporation & Congress Bhavan"
+    },
+    "tier": 2
+  },
+  {
+    "id": "mangalwar_peth",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 10
+    },
+    "name": {
+      "en": "Mangalwar Peth",
+      "hi": "मंगलवार पेठ",
+      "mr": "मंगळवार पेठ"
+    },
+    "lat": 18.529,
+    "lng": 73.8655,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - RTO Pune & Mutha River Crossing",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "RTO Pune & Mutha River Crossing",
+      "hi": "RTO Pune & Mutha River Crossing",
+      "mr": "RTO Pune & Mutha River Crossing"
+    },
+    "tier": 2
+  },
+  {
+    "id": "pune_railway_station",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 11
+    },
+    "name": {
+      "en": "Pune Railway Station",
+      "hi": "पुणे रेलवे स्टेशन",
+      "mr": "पुणे रेल्वे स्टेशन"
+    },
+    "lat": 18.5289,
+    "lng": 73.8745,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Pune Junction Main Railway Terminal",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Pune Junction Main Railway Terminal",
+      "hi": "Pune Junction Main Railway Terminal",
+      "mr": "Pune Junction Main Railway Terminal"
+    },
+    "tier": 2
+  },
+  {
+    "id": "ruby_hall_clinic",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 12
+    },
+    "name": {
+      "en": "Ruby Hall Clinic",
+      "hi": "रूबी हॉल क्लिनिक",
+      "mr": "रुबी हॉल क्लिनिक"
+    },
+    "lat": 18.5335,
+    "lng": 73.8777,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Sassoon Road Medical Corridor",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Sassoon Road Medical Corridor",
+      "hi": "Sassoon Road Medical Corridor",
+      "mr": "Sassoon Road Medical Corridor"
+    },
+    "tier": 2
+  },
+  {
+    "id": "bund_garden",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 13
+    },
+    "name": {
+      "en": "Bund Garden",
+      "hi": "बंड गार्डन",
+      "mr": "बंड गार्डन"
+    },
+    "lat": 18.5403,
+    "lng": 73.8825,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Mahatma Gandhi Udyan & Mula-Mutha Dam",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Mahatma Gandhi Udyan & Mula-Mutha Dam",
+      "hi": "Mahatma Gandhi Udyan & Mula-Mutha Dam",
+      "mr": "Mahatma Gandhi Udyan & Mula-Mutha Dam"
+    },
+    "tier": 2
+  },
+  {
+    "id": "yerawada",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 14
+    },
+    "name": {
+      "en": "Yerawada",
+      "hi": "येरवडा",
+      "mr": "येरवडा"
+    },
+    "lat": 18.5476,
+    "lng": 73.8884,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Aga Khan Palace & Mula-Mutha Bridge",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Aga Khan Palace & Mula-Mutha Bridge",
+      "hi": "Aga Khan Palace & Mula-Mutha Bridge",
+      "mr": "Aga Khan Palace & Mula-Mutha Bridge"
+    },
+    "tier": 2
+  },
+  {
+    "id": "kalyani_nagar",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 15
+    },
+    "name": {
+      "en": "Kalyani Nagar",
+      "hi": "कल्याणी नगर",
+      "mr": "कल्याणी नगर"
+    },
+    "lat": 18.5488,
+    "lng": 73.9035,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Kalyani Nagar & Jogger's Park",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Kalyani Nagar & Jogger's Park",
+      "hi": "Kalyani Nagar & Jogger's Park",
+      "mr": "Kalyani Nagar & Jogger's Park"
+    },
+    "tier": 2
+  },
+  {
+    "id": "ramwadi",
+    "lineIds": [
+      "aqua"
+    ],
+    "orderByLine": {
+      "aqua": 16
+    },
+    "name": {
+      "en": "Ramwadi",
+      "hi": "रामवाडी",
+      "mr": "रामवाडी"
+    },
+    "lat": 18.5529,
+    "lng": 73.9163,
+    "status": "open",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Exit A - Nagar Road & Pune Airport Feeder",
+      "Exit B - Station Promenade"
+    ],
+    "nearbyLandmark": {
+      "en": "Nagar Road & Pune Airport Feeder",
+      "hi": "Nagar Road & Pune Airport Feeder",
+      "mr": "Nagar Road & Pune Airport Feeder"
+    },
+    "tier": 2
+  },
+  {
+    "id": "khadakwasla",
+    "lineIds": [
+      "orange"
+    ],
+    "orderByLine": {
+      "orange": 1
+    },
+    "name": {
+      "en": "Khadakwasla",
+      "hi": "खड़कवासला",
+      "mr": "खडकवासला"
+    },
+    "lat": 18.4422,
+    "lng": 73.7676,
+    "status": "proposed",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Proposed Exit - Khadakwasla Dam & NDA Foothills"
+    ],
+    "nearbyLandmark": {
+      "en": "Khadakwasla Dam & NDA Foothills",
+      "hi": "Khadakwasla Dam & NDA Foothills",
+      "mr": "Khadakwasla Dam & NDA Foothills"
+    },
+    "tier": 3
+  },
+  {
+    "id": "manik_baug",
+    "lineIds": [
+      "orange"
+    ],
+    "orderByLine": {
+      "orange": 2
+    },
+    "name": {
+      "en": "Manik Baug",
+      "hi": "माणिक बाग",
+      "mr": "माणिक बाग"
+    },
+    "lat": 18.4748,
+    "lng": 73.8165,
+    "status": "proposed",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Proposed Exit - Sinhagad Road & Nal Stop Spur"
+    ],
+    "nearbyLandmark": {
+      "en": "Sinhagad Road & Nal Stop Spur",
+      "hi": "Sinhagad Road & Nal Stop Spur",
+      "mr": "Sinhagad Road & Nal Stop Spur"
+    },
+    "tier": 3
+  },
+  {
+    "id": "swargate_orange",
+    "lineIds": [
+      "orange"
+    ],
+    "orderByLine": {
+      "orange": 3
+    },
+    "name": {
+      "en": "Swargate (Orange Hub)",
+      "hi": "स्वारगेट (ऑरेंज हब)",
+      "mr": "स्वारगेट (ऑरेंज हब)"
+    },
+    "lat": 18.5018,
+    "lng": 73.8636,
+    "status": "proposed",
+    "elevated": true,
+    "interchangeLines": [
+      "orange",
+      "purple"
+    ],
+    "exits": [
+      "Proposed Exit - Swargate Purple-Orange Interchange"
+    ],
+    "nearbyLandmark": {
+      "en": "Swargate Purple-Orange Interchange",
+      "hi": "Swargate Purple-Orange Interchange",
+      "mr": "Swargate Purple-Orange Interchange"
+    },
+    "tier": 3
+  },
+  {
+    "id": "hadapsar",
+    "lineIds": [
+      "orange"
+    ],
+    "orderByLine": {
+      "orange": 4
+    },
+    "name": {
+      "en": "Hadapsar",
+      "hi": "हडपसर",
+      "mr": "हडपसर"
+    },
+    "lat": 18.5018,
+    "lng": 73.9278,
+    "status": "proposed",
+    "elevated": true,
+    "interchangeLines": [],
+    "exits": [
+      "Proposed Exit - Magarpatta & Saswad/Loni Junction"
+    ],
+    "nearbyLandmark": {
+      "en": "Magarpatta & Saswad/Loni Junction",
+      "hi": "Magarpatta & Saswad/Loni Junction",
+      "mr": "Magarpatta & Saswad/Loni Junction"
+    },
+    "tier": 3
+  },
+  {
+    "id": "kharadi_bypass",
+    "lineIds": [
+      "orange"
+    ],
+    "orderByLine": {
+      "orange": 5
+    },
+    "name": {
+      "en": "Kharadi Bypass",
+      "hi": "खराडी बायपास",
+      "mr": "खराडी बायपास"
+    },
+    "lat": 18.5523,
+    "lng": 73.9378,
+    "status": "proposed",
+    "elevated": true,
+    "interchangeLines": [
+      "orange",
+      "aqua"
+    ],
+    "exits": [
+      "Proposed Exit - EON IT Park & Aqua Interchange"
+    ],
+    "nearbyLandmark": {
+      "en": "EON IT Park & Aqua Interchange",
+      "hi": "EON IT Park & Aqua Interchange",
+      "mr": "EON IT Park & Aqua Interchange"
+    },
+    "tier": 3
+  }
+]

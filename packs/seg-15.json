@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-15",
+  "from": "Aundh",
+  "to": "Sakal Nagar",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-15-f1",
+      "text": {
+        "en": "Though Aundh grew into an affluent suburb in the mid-1990s, it was originally a village where parts of the 1817 Battle of Khadki occurred.",
+        "hi": "औंध 1990 के दशक के मध्य में एक समृद्ध उपनगर बना, लेकिन मूल रूप से यह वह गांव था जहां 1817 के खड़की युद्ध की घटनाएं हुई थीं।",
+        "mr": "औंध हे १९९० च्या दशकात समृद्ध उपनगर बनले असले तरी १८१७ च्या खडकी युद्धाशी संबंधित घडामोडी घडलेले हे एक मूळ गाव होते."
+      },
+      "then_vs_now": "1817 battleground village; now an upscale commercial and residential hub near Parihar Chowk.",
+      "source_title": "Aundh, Pune - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Aundh%2C_Pune",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-15-f2",
+      "text": {
+        "en": "Near the Aundh–Baner expanse lies Sindh Society, established after 1947 by displaced Sindhi families whose Partition roots shaped modern Aundh.",
+        "hi": "औंध-बाणेर क्षेत्र में स्थित सिंध सोसाइटी की स्थापना 1947 के विभाजन के बाद विस्थापित सिंधी परिवारों द्वारा की गई थी।",
+        "mr": "औंध-बाणेर परिसरातील सिंध सोसायटीची स्थापना १९४७ च्या फाळणीनंतर विस्थापित झालेल्या सिंधी कुटुंबांनी केली."
+      },
+      "then_vs_now": "Post-1947 refugee settlement on Pune's outskirts; today one of Aundh's landmark heritage enclaves.",
+      "source_title": "Partition Roots in Aundh - The Indian Express",
+      "source_url": "https://indianexpress.com/article/cities/pune/exclusive-gated-residential-society-aundh-roots-partition-10834560/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-15-f3",
+      "text": {
+        "en": "Aundh's rapid residential transformation since the mid-1990s was driven by its proximity to Savitribai Phule Pune University and the Mumbai-Pune highway.",
+        "hi": "1990 के दशक के मध्य से औंध का तेज विकास सावित्रीबाई फुले पुणे विश्वविद्यालय और मुंबई-पुणे हाईवे से निकटता के कारण हुआ।",
+        "mr": "१९९० च्या दशकापासून सावित्रीबाई फुले पुणे विद्यापीठ आणि मुंबई-पुणे महामार्गाच्या जवळीकीमुळे औंधचा वेगाने विकास झाला."
+      },
+      "then_vs_now": "Quiet university-edge village; became a cosmopolitan hub with malls like Westend near Parihar Chowk.",
+      "source_title": "Aundh, Pune - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Aundh%2C_Pune",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

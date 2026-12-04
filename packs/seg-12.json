@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-12",
+  "from": "R K Laxman Museum Balewadi",
+  "to": "Balewadi High Street",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-12-f1",
+      "text": {
+        "en": "Balewadi High Street was added to Pink Line's operational stations shortly after the 4 November launch, expanding service to 19 active stops.",
+        "hi": "4 नवंबर के उद्घाटन के कुछ समय बाद बालेवाड़ी हाई स्ट्रीट को पिंक लाइन के चालू स्टेशनों में जोड़ा गया, जिससे कुल 19 सक्रिय स्टेशन हो गए।",
+        "mr": "४ नोव्हेंबरच्या सुरुवातीनंतर काही दिवसांतच बालेवाडी हाय स्ट्रीट हे स्टेशन सुरू झाल्याने पिंक लाईनवरील कार्यरत स्थानकांची संख्या १९ झाली."
+      },
+      "then_vs_now": "Bypassed during the initial opening week; opened to passengers shortly afterward.",
+      "source_title": "Pune Metro Line 3 Starts November 4 - Pune Mirror",
+      "source_url": "https://punemirror.com/city/pune/pune-metro-line-3-opening-november-4-timings-stations/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-12-f2",
+      "text": {
+        "en": "The museum near Laxman Nagar showcases sketches, personal memorabilia, and light-and-sound exhibits honoring R. K. Laxman's decades of satire.",
+        "hi": "लक्ष्मण नगर के पास स्थित इस संग्रहालय में आर. के. लक्ष्मण के रेखाचित्र, स्मृति चिह्न और लाइट-एंड-साउंड प्रदर्शनियां हैं।",
+        "mr": "लक्ष्मण नगरजवळील या संग्रहालयात आर. के. लक्ष्मण यांची मूळ चित्रे, स्मृतिचिन्हे आणि लाइट-अँड-साउंड प्रदर्शने पाहायला मिळतात."
+      },
+      "then_vs_now": "Classic print cartoons brought to life as interactive museum exhibits for Balewadi visitors.",
+      "source_title": "R. K. Laxman Museum",
+      "source_url": "https://www.rklaxmanmuseum.com/about-9",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-12-f3",
+      "text": {
+        "en": "Puneri Metro's Line 3 averages around 50,000 daily riders across its operational corridor connecting Hinjawadi, Balewadi, and central Pune.",
+        "hi": "हिंजवडी, बालेवाड़ी और मध्य पुणे को जोड़ने वाले चालू कॉरिडोर पर पुणेरी मेट्रो की लाइन 3 में औसतन 50,000 दैनिक यात्री सफर करते हैं।",
+        "mr": "हिंजवडी, बालेवाडी आणि मध्य पुण्याला जोडणाऱ्या या कार्यरत मार्गिकेवर पुणेरी मेट्रोमधून दररोज सरासरी ५०,००० प्रवासी प्रवास करतात."
+      },
+      "then_vs_now": "Auto-and-cab-dependent commercial strip earlier; now a high-ridership metro hub.",
+      "source_title": "Pune Metro Line 3 Starts November 4 - Pune Mirror",
+      "source_url": "https://punemirror.com/city/pune/pune-metro-line-3-opening-november-4-timings-stations/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

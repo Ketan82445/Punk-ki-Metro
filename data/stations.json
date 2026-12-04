@@ -1,0 +1,439 @@
+{
+  "line_id": "pink",
+  "total_stations": 23,
+  "operational_count": 19,
+  "closed_pass_through_count": 4,
+  "stations": [
+    {
+      "id": "maan_megapolis_circle",
+      "order": 1,
+      "operational_order": 1,
+      "names": {
+        "en": "Maan (Megapolis Circle)",
+        "hi": "मान (मेगापोलिस सर्कल)",
+        "mr": "मान (मेगापोलिस सर्कल)"
+      },
+      "lat": 18.581249,
+      "lng": 73.684431,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Megapolis Township",
+        "Exit B - Hinjawadi Phase 3 Tech Parks"
+      ],
+      "nearby_landmark": "Megapolis Township & Hinjawadi Phase 3"
+    },
+    {
+      "id": "maan_midc_circle_phase_2",
+      "order": 2,
+      "operational_order": 2,
+      "names": {
+        "en": "Maan MIDC Circle Phase II",
+        "hi": "मान एमआईडीसी सर्कल फेज II",
+        "mr": "मान एमआयडीसी सर्कल फेज २"
+      },
+      "lat": 18.586279,
+      "lng": 73.697446,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - MIDC Phase 2 Main Road",
+        "Exit B - Quadron Business Park"
+      ],
+      "nearby_landmark": "MIDC Rajiv Gandhi Infotech Park Phase 2"
+    },
+    {
+      "id": "maan_bus_depot",
+      "order": 3,
+      "operational_order": 3,
+      "names": {
+        "en": "Maan Bus Depot",
+        "hi": "मान बस डिपो",
+        "mr": "मान बस डेपो"
+      },
+      "lat": 18.588102,
+      "lng": 73.702895,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - PMPML Maan Bus Depot",
+        "Exit B - Metro Car Shed Road"
+      ],
+      "nearby_landmark": "Maan PMPML Bus Depot & Pink Line Metro Car Shed"
+    },
+    {
+      "id": "hinjawadi_phase_2_circle_2",
+      "order": 4,
+      "operational_order": 4,
+      "names": {
+        "en": "Hinjawadi Phase II Circle II",
+        "hi": "हिंजवडी फेज II सर्कल II",
+        "mr": "हिंजवडी फेज २ सर्कल २"
+      },
+      "lat": 18.597229,
+      "lng": 73.711333,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Infosys Phase 2 Gate",
+        "Exit B - Marunji Road"
+      ],
+      "nearby_landmark": "Infosys Phase 2 Campus"
+    },
+    {
+      "id": "hinjawadi_phase_2_circle_1",
+      "order": 5,
+      "operational_order": 5,
+      "names": {
+        "en": "Hinjawadi Phase II Circle I",
+        "hi": "हिंजवडी फेज II सर्कल I",
+        "mr": "हिंजवडी फेज २ सर्कल १"
+      },
+      "lat": 18.596706,
+      "lng": 73.718099,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Wipro Circle",
+        "Exit B - Phase 2 IT Park Road"
+      ],
+      "nearby_landmark": "Wipro Circle, Hinjawadi Phase 2"
+    },
+    {
+      "id": "padmabhushan_chowk",
+      "order": 6,
+      "operational_order": 6,
+      "names": {
+        "en": "Padmabhushan Chowk",
+        "hi": "पद्मभूषण चौक",
+        "mr": "पद्मभूषण चौक"
+      },
+      "lat": 18.59445,
+      "lng": 73.7278,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Hinjawadi Main Road West",
+        "Exit B - Phase 1-2 Connector"
+      ],
+      "nearby_landmark": "Hinjawadi Phase 1-2 Commercial Stretch"
+    },
+    {
+      "id": "shivaji_maharaj_chowk_hinjawadi",
+      "order": 7,
+      "operational_order": 7,
+      "names": {
+        "en": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk (Hinjawadi)",
+        "hi": "श्री शिव छत्रपति शिवाजी महाराज चौक (हिंजवडी)",
+        "mr": "श्री शिवछत्रपती शिवाजी महाराज चौक (हिंजवडी)"
+      },
+      "lat": 18.592393,
+      "lng": 73.737349,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Shivaji Chowk Hinjawadi",
+        "Exit B - Dange Chowk Road"
+      ],
+      "nearby_landmark": "Hinjawadi Shivaji Chowk"
+    },
+    {
+      "id": "hinjawadi_phase_1",
+      "order": 8,
+      "operational_order": 8,
+      "names": {
+        "en": "Hinjawadi Phase I",
+        "hi": "हिंजवडी फेज I",
+        "mr": "हिंजवडी फेज १"
+      },
+      "lat": 18.591033,
+      "lng": 73.7465,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Infosys Phase 1 Road",
+        "Exit B - NH-48 Service Road"
+      ],
+      "nearby_landmark": "Rajiv Gandhi Infotech Park Phase 1"
+    },
+    {
+      "id": "wakad_chowk",
+      "order": 9,
+      "operational_order": 9,
+      "names": {
+        "en": "Wakad Chowk",
+        "hi": "वाकड चौक",
+        "mr": "वाकड चौक"
+      },
+      "lat": 18.592447,
+      "lng": 73.761619,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Mumbai-Pune Highway (NH-48)",
+        "Exit B - Wakad BRT Terminal"
+      ],
+      "nearby_landmark": "Wakad Chowk & Mula River Crossing"
+    },
+    {
+      "id": "balewadi_stadium",
+      "order": 10,
+      "operational_order": 10,
+      "names": {
+        "en": "Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium)",
+        "hi": "श्री शिव छत्रपति स्पोर्ट्स कॉम्प्लेक्स (बालेवाड़ी स्टेडियम)",
+        "mr": "श्री शिवछत्रपती क्रीडा संकुल (बालेवाडी स्टेडियम)"
+      },
+      "lat": 18.574742,
+      "lng": 73.763858,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Balewadi Stadium Main Gate",
+        "Exit B - Mahalunge Road"
+      ],
+      "nearby_landmark": "Shree Shiv Chhatrapati Sports Complex, Mahalunge"
+    },
+    {
+      "id": "mitcon_balewadi",
+      "order": 11,
+      "operational_order": 11,
+      "names": {
+        "en": "Mitcon Balewadi",
+        "hi": "मिटकॉन बालेवाड़ी",
+        "mr": "मिटकॉन बालेवाडी"
+      },
+      "lat": 18.575602,
+      "lng": 73.765907,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - MITCON Campus",
+        "Exit B - Balewadi Stadium East"
+      ],
+      "nearby_landmark": "MITCON Institute of Management"
+    },
+    {
+      "id": "rk_laxman_museum_balewadi",
+      "order": 12,
+      "operational_order": 12,
+      "names": {
+        "en": "R K Laxman Museum Balewadi",
+        "hi": "आर. के. लक्ष्मण संग्रहालय बालेवाड़ी",
+        "mr": "आर. के. लक्ष्मण संग्रहालय बालेवाडी"
+      },
+      "lat": 18.570425,
+      "lng": 73.768467,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Laxman Nagar",
+        "Exit B - Balewadi Main Road"
+      ],
+      "nearby_landmark": "R. K. Laxman Museum"
+    },
+    {
+      "id": "balewadi_high_street",
+      "order": 13,
+      "operational_order": 13,
+      "names": {
+        "en": "Balewadi High Street",
+        "hi": "बालेवाड़ी हाई स्ट्रीट",
+        "mr": "बालेवाडी हाय स्ट्रीट"
+      },
+      "lat": 18.570719,
+      "lng": 73.774308,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - High Street Promenade",
+        "Exit B - Panchshil Business Park"
+      ],
+      "nearby_landmark": "Balewadi High Street"
+    },
+    {
+      "id": "balewadi_phata",
+      "order": 14,
+      "operational_order": 14,
+      "names": {
+        "en": "Balewadi Phata",
+        "hi": "बालेवाड़ी फाटा",
+        "mr": "बालेवाडी फाटा"
+      },
+      "lat": 18.564184,
+      "lng": 73.779771,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Baner Road West",
+        "Exit B - Balewadi Phata Chowk"
+      ],
+      "nearby_landmark": "Balewadi Phata Junction & Ramnadi"
+    },
+    {
+      "id": "baner_gaon",
+      "order": 15,
+      "operational_order": null,
+      "names": {
+        "en": "Baner Gaon",
+        "hi": "बाणेर गांव",
+        "mr": "बाणेर गाव"
+      },
+      "lat": 18.559973,
+      "lng": 73.787518,
+      "operational": false,
+      "interchanges": [],
+      "exits": [],
+      "nearby_landmark": "Baner Gaon & Tukai Mata Hill (Baner Hill)"
+    },
+    {
+      "id": "baner_pashan_link_road",
+      "order": 16,
+      "operational_order": null,
+      "names": {
+        "en": "Baner Pashan Link Road",
+        "hi": "बाणेर पाषाण लिंक रोड",
+        "mr": "बाणेर पाषाण लिंक रोड"
+      },
+      "lat": 18.553897,
+      "lng": 73.797342,
+      "operational": false,
+      "interchanges": [],
+      "exits": [],
+      "nearby_landmark": "Baner-Pashan Biodiversity Park"
+    },
+    {
+      "id": "aundh",
+      "order": 17,
+      "operational_order": 15,
+      "names": {
+        "en": "Aundh",
+        "hi": "औंध",
+        "mr": "औंध"
+      },
+      "lat": 18.560583,
+      "lng": 73.809218,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Parihar Chowk / Westend Mall",
+        "Exit B - Bremen Chowk / Sindh Society"
+      ],
+      "nearby_landmark": "Aundh (Parihar Chowk & Sindh Society)"
+    },
+    {
+      "id": "sakal_nagar",
+      "order": 18,
+      "operational_order": 16,
+      "names": {
+        "en": "Sakal Nagar",
+        "hi": "सकल नगर",
+        "mr": "सकल नगर"
+      },
+      "lat": 18.546325,
+      "lng": 73.819665,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - Sakal Nagar / Baner Road",
+        "Exit B - Senapati Bapat Road Link"
+      ],
+      "nearby_landmark": "Chaturshringi Temple & Pashan Lake"
+    },
+    {
+      "id": "sppu",
+      "order": 19,
+      "operational_order": 17,
+      "names": {
+        "en": "Savitribai Phule Pune University (SPPU)",
+        "hi": "सावित्रीबाई फुले पुणे विश्वविद्यालय (एसपीपीयू)",
+        "mr": "सावित्रीबाई फुले पुणे विद्यापीठ (एसपीपीयू)"
+      },
+      "lat": 18.548041,
+      "lng": 73.827269,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - SPPU Main Gate",
+        "Exit B - University Chowk / Ganeshkhind Road"
+      ],
+      "nearby_landmark": "Savitribai Phule Pune University Main Building"
+    },
+    {
+      "id": "bhosalenagar_rbi",
+      "order": 20,
+      "operational_order": null,
+      "names": {
+        "en": "Bhosalenagar-RBI",
+        "hi": "भोसलेनगर-आरबीआई",
+        "mr": "भोसलेनगर-आरबीआय"
+      },
+      "lat": 18.536371,
+      "lng": 73.836692,
+      "operational": false,
+      "interchanges": [],
+      "exits": [],
+      "nearby_landmark": "Reserve Bank of India (RBI) Pune & Range Hills"
+    },
+    {
+      "id": "agriculture_college",
+      "order": 21,
+      "operational_order": 18,
+      "names": {
+        "en": "Agriculture College",
+        "hi": "कृषि महाविद्यालय",
+        "mr": "कृषी महाविद्यालय"
+      },
+      "lat": 18.53198,
+      "lng": 73.844666,
+      "operational": true,
+      "interchanges": [],
+      "exits": [
+        "Exit A - College of Agriculture Campus",
+        "Exit B - Sinchan Bhavan / Ganeshkhind Road"
+      ],
+      "nearby_landmark": "College of Agriculture Heritage Building (1911)"
+    },
+    {
+      "id": "shivaji_nagar",
+      "order": 22,
+      "operational_order": null,
+      "names": {
+        "en": "Shivaji Nagar",
+        "hi": "शिवाजीनगर",
+        "mr": "शिवाजीनगर"
+      },
+      "lat": 18.532591,
+      "lng": 73.851311,
+      "operational": false,
+      "interchanges": [
+        "purple"
+      ],
+      "exits": [],
+      "nearby_landmark": "Shivajinagar Railway Station & Pataleshwar Caves"
+    },
+    {
+      "id": "district_court",
+      "order": 23,
+      "operational_order": 19,
+      "names": {
+        "en": "District Court",
+        "hi": "डिस्ट्रिक्ट कोर्ट (जिला न्यायालय)",
+        "mr": "जिल्हा न्यायालय"
+      },
+      "lat": 18.528422,
+      "lng": 73.855984,
+      "operational": true,
+      "interchanges": [
+        "purple",
+        "aqua"
+      ],
+      "exits": [
+        "Exit A - Pune District & Sessions Court",
+        "Exit B - Metro Bhavan / Mutha Riverfront",
+        "Exit C - Purple & Aqua Line Interchange Concourse"
+      ],
+      "nearby_landmark": "Pune District Court Heritage Building & Metro Bhavan"
+    }
+  ]
+}

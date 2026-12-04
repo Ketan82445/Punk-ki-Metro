@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pink",
+    "name": {
+      "en": "Pink Line (Line 3)",
+      "hi": "पिंक लाइन (लाइन 3)",
+      "mr": "पिंक लाईन (मार्गिका ३)"
+    },
+    "shortName": "Pink",
+    "corridor": {
+      "en": "Maan (Hinjawadi) ↔ District Court",
+      "hi": "मान (हिंजवडी) ↔ डिस्ट्रिक्ट कोर्ट",
+      "mr": "मान (हिंजवडी) ↔ जिल्हा न्यायालय"
+    },
+    "color": "#F91C91",
+    "status": "operational",
+    "tier": 1,
+    "operator": "PMRDA / Pune IT City Metro Rail Ltd"
+  },
+  {
+    "id": "purple",
+    "name": {
+      "en": "Purple Line (Line 1)",
+      "hi": "पर्पल लाइन (लाइन 1)",
+      "mr": "पर्पल लाईन (मार्गिका १)"
+    },
+    "shortName": "Purple",
+    "corridor": {
+      "en": "PCMC Bhavan ↔ Swargate",
+      "hi": "पीसीएमसी भवन ↔ स्वारगेट",
+      "mr": "पीसीएमसी भवन ↔ स्वारगेट"
+    },
+    "color": "#903373",
+    "status": "operational",
+    "tier": 2,
+    "operator": "Maha Metro"
+  },
+  {
+    "id": "aqua",
+    "name": {
+      "en": "Aqua Line (Line 2)",
+      "hi": "एक्वा लाइन (लाइन 2)",
+      "mr": "अ‍ॅक्वा लाईन (मार्गिका २)"
+    },
+    "shortName": "Aqua",
+    "corridor": {
+      "en": "Vanaz ↔ Ramwadi",
+      "hi": "वनाज़ ↔ रामवाडी",
+      "mr": "वनाझ ↔ रामवाडी"
+    },
+    "color": "#007cb0",
+    "status": "operational",
+    "tier": 2,
+    "operator": "Maha Metro"
+  },
+  {
+    "id": "orange",
+    "name": {
+      "en": "Orange Line (Preview)",
+      "hi": "ऑरेंज लाइन (प्रीव्यू)",
+      "mr": "ऑरेंज लाईन (प्रिव्ह्यू)"
+    },
+    "shortName": "Orange",
+    "corridor": {
+      "en": "Khadakwasla ↔ Kharadi Bypass",
+      "hi": "खड़कवासला ↔ खराडी बायपास",
+      "mr": "खडकवासला ↔ खराडी बायपास"
+    },
+    "color": "#F97316",
+    "status": "proposed",
+    "tier": 3,
+    "operator": "Maha Metro / Proposed Corridor"
+  }
+]

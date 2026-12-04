@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-06",
+  "from": "Padmabhushan Chowk",
+  "to": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk (Hinjawadi)",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-06-f1",
+      "text": {
+        "en": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk marks the historic main junction connecting Hinjawadi Phase 1 and Phase 2 toward Wakad.",
+        "hi": "श्री शिव छत्रपति शिवाजी महाराज चौक हिंजवडी फेज 1 और फेज 2 को वाकड की ओर जोड़ने वाला मुख्य ऐतिहासिक चौराहा है।",
+        "mr": "श्री शिव छत्रपती शिवाजी महाराज चौक हा हिंजवडी फेज १ आणि फेज २ ला वाकडकडे जोडणारा प्रमुख चौक आहे."
+      },
+      "then_vs_now": "Once a two-lane village crossroads; now a multi-level elevated metro junction.",
+      "source_title": "Pune Metro Line 3 - Puneri Metro",
+      "source_url": "https://punerimetro.in/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-06-f2",
+      "text": {
+        "en": "Before MIDC acquired the land in the late 1990s, farmers here had even laid a foundation stone for a local cooperative sugar factory.",
+        "hi": "1990 के दशक के अंत में एमआईडीसी के अधिग्रहण से पहले, यहां के किसानों ने सहकारी चीनी मिल की आधारशिला भी रखी थी।",
+        "mr": "१९९० च्या दशकाच्या अखेरीस एमआयडीसीने जमीन ताब्यात घेण्यापूर्वी येथे सहकारी साखर कारखान्याची पायाभरणीही झाली होती."
+      },
+      "then_vs_now": "Sugar-factory foundation stone then; global IT corridor junction now.",
+      "source_title": "The Origin Story of Pune's Famed Hinjawadi IT Park - Free Press Journal",
+      "source_url": "https://www.freepressjournal.in/pune/the-origin-story-of-punes-famed-hinjawadi-it-park-how-a-tech-hub-emerged-at-a-sugar-factory-site-2",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-06-f3",
+      "text": {
+        "en": "Pink Line construction was originally planned in two stages—Hinjawadi to Balewadi first, then Balewadi to District Court—before opening together.",
+        "hi": "पिंक लाइन का निर्माण पहले दो चरणों—हिंजवडी से बालेवाड़ी और फिर डिस्ट्रिक्ट कोर्ट—में योजनाबद्ध था, जिसे बाद में एक साथ खोला गया।",
+        "mr": "पिंक लाईनचे काम सुरुवातीला हिंजवडी ते बालेवाडी आणि नंतर जिल्हा न्यायालय अशा दोन टप्प्यांत नियोजित होते, मात्र संपूर्ण मार्ग एकसाथ खुला झाला."
+      },
+      "then_vs_now": "Two-stage construction plan merged into a single 23.3 km elevated launch.",
+      "source_title": "Pink Line (Pune Metro) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pink_Line_(Pune_Metro)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-10",
+  "from": "Shree Shiv Chhatrapati Sports Complex (Balewadi Stadium)",
+  "to": "Mitcon Balewadi",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-10-f1",
+      "text": {
+        "en": "Located 15 km from downtown Pune and 5 km from Hinjawadi, Balewadi Stadium also hosted the 2022 AFC Women's Asian Cup and AFC Champions League matches.",
+        "hi": "पुणे शहर से 15 किमी और हिंजवडी से 5 किमी दूर बालेवाड़ी स्टेडियम में 2022 एएफसी महिला एशियाई कप और एएफसी चैंपियंस लीग के मैच भी हुए हैं।",
+        "mr": "पुणे मध्यवर्ती भागापासून १५ किमी आणि हिंजवडीपासून ५ किमी अंतरावरील या स्टेडियममध्ये २०२२ एएफसी महिला आशिया चषक सामनेही झाले आहेत."
+      },
+      "then_vs_now": "National Games arena in 1994; today an international football and multi-sport venue.",
+      "source_title": "Shree Shiv Chhatrapati Sports Complex - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Shree_Shiv_Chhatrapati_Sports_Complex",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-10-f2",
+      "text": {
+        "en": "Balewadi remained an edge-of-city village until 1997, when it was merged into Pune Municipal Corporation limits alongside 22 other fringe villages.",
+        "hi": "बालेवाड़ी 1997 तक शहर की सीमा पर एक गांव था, जब इसे 22 अन्य गांवों के साथ पुणे महानगरपालिका में शामिल किया गया।",
+        "mr": "१९९७ पर्यंत बालेवाडी हे शहराच्या सीमेवरील एक गाव होते; त्यानंतर इतर २२ गावांसह ते पुणे महापालिकेत समाविष्ट केले गेले."
+      },
+      "then_vs_now": "Fringe village until 1997; now a major western Pune civic and residential hub.",
+      "source_title": "Balewadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Balewadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-10-f3",
+      "text": {
+        "en": "In 2015, Balewadi, Baner, and Aundh were selected together as Pune's model local-area development cluster under the Smart Cities Mission.",
+        "hi": "2015 में स्मार्ट सिटी मिशन के तहत बालेवाड़ी, बाणेर और औंध को एक साथ पुणे के मॉडल विकास क्लस्टर के रूप में चुना गया था।",
+        "mr": "२०१५ मध्ये स्मार्ट सिटी अभियानांतर्गत बालेवाडी, बाणेर आणि औंध यांची पुण्याच्या आदर्श स्थानिक विकास क्षेत्रासाठी निवड झाली."
+      },
+      "then_vs_now": "Fringe agricultural belt in 1997; selected as a Smart Cities Mission showcase by 2015.",
+      "source_title": "Balewadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Balewadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

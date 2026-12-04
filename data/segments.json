@@ -1,0 +1,197 @@
+{
+  "line_id": "pink",
+  "direction": "bidirectional",
+  "total_segments": 18,
+  "approx_total_sec": 2426,
+  "approx_total_min": 40.4,
+  "timing_note": "Derived proportionally from station coordinates and ~40 min end-to-end ride time; calibrate with live outbound GPS timestamps on 5 Dec.",
+  "segments": [
+    {
+      "id": "seg-01",
+      "from_id": "maan_megapolis_circle",
+      "to_id": "maan_midc_circle_phase_2",
+      "approx_sec": 147,
+      "distance_km": 1.48,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-01.json"
+    },
+    {
+      "id": "seg-02",
+      "from_id": "maan_midc_circle_phase_2",
+      "to_id": "maan_bus_depot",
+      "approx_sec": 78,
+      "distance_km": 0.61,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-02.json"
+    },
+    {
+      "id": "seg-03",
+      "from_id": "maan_bus_depot",
+      "to_id": "hinjawadi_phase_2_circle_2",
+      "approx_sec": 136,
+      "distance_km": 1.35,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-03.json"
+    },
+    {
+      "id": "seg-04",
+      "from_id": "hinjawadi_phase_2_circle_2",
+      "to_id": "hinjawadi_phase_2_circle_1",
+      "approx_sec": 86,
+      "distance_km": 0.72,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-04.json"
+    },
+    {
+      "id": "seg-05",
+      "from_id": "hinjawadi_phase_2_circle_1",
+      "to_id": "padmabhushan_chowk",
+      "approx_sec": 113,
+      "distance_km": 1.05,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-05.json"
+    },
+    {
+      "id": "seg-06",
+      "from_id": "padmabhushan_chowk",
+      "to_id": "shivaji_maharaj_chowk_hinjawadi",
+      "approx_sec": 111,
+      "distance_km": 1.03,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-06.json"
+    },
+    {
+      "id": "seg-07",
+      "from_id": "shivaji_maharaj_chowk_hinjawadi",
+      "to_id": "hinjawadi_phase_1",
+      "approx_sec": 107,
+      "distance_km": 0.98,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-07.json"
+    },
+    {
+      "id": "seg-08",
+      "from_id": "hinjawadi_phase_1",
+      "to_id": "wakad_chowk",
+      "approx_sec": 156,
+      "distance_km": 1.6,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-08.json"
+    },
+    {
+      "id": "seg-09",
+      "from_id": "wakad_chowk",
+      "to_id": "balewadi_stadium",
+      "approx_sec": 186,
+      "distance_km": 1.98,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-09.json"
+    },
+    {
+      "id": "seg-10",
+      "from_id": "balewadi_stadium",
+      "to_id": "mitcon_balewadi",
+      "approx_sec": 75,
+      "distance_km": 0.24,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-10.json"
+    },
+    {
+      "id": "seg-11",
+      "from_id": "mitcon_balewadi",
+      "to_id": "rk_laxman_museum_balewadi",
+      "approx_sec": 80,
+      "distance_km": 0.64,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-11.json"
+    },
+    {
+      "id": "seg-12",
+      "from_id": "rk_laxman_museum_balewadi",
+      "to_id": "balewadi_high_street",
+      "approx_sec": 79,
+      "distance_km": 0.62,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-12.json"
+    },
+    {
+      "id": "seg-13",
+      "from_id": "balewadi_high_street",
+      "to_id": "balewadi_phata",
+      "approx_sec": 103,
+      "distance_km": 0.93,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-13.json"
+    },
+    {
+      "id": "seg-14",
+      "from_id": "balewadi_phata",
+      "to_id": "aundh",
+      "approx_sec": 317,
+      "distance_km": 3.63,
+      "elevated": true,
+      "pass_through_ids": [
+        "baner_gaon",
+        "baner_pashan_link_road"
+      ],
+      "pack_file": "packs/seg-14.json"
+    },
+    {
+      "id": "seg-15",
+      "from_id": "aundh",
+      "to_id": "sakal_nagar",
+      "approx_sec": 182,
+      "distance_km": 1.93,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-15.json"
+    },
+    {
+      "id": "seg-16",
+      "from_id": "sakal_nagar",
+      "to_id": "sppu",
+      "approx_sec": 95,
+      "distance_km": 0.82,
+      "elevated": true,
+      "pass_through_ids": [],
+      "pack_file": "packs/seg-16.json"
+    },
+    {
+      "id": "seg-17",
+      "from_id": "sppu",
+      "to_id": "agriculture_college",
+      "approx_sec": 236,
+      "distance_km": 2.61,
+      "elevated": true,
+      "pass_through_ids": [
+        "bhosalenagar_rbi"
+      ],
+      "pack_file": "packs/seg-17.json"
+    },
+    {
+      "id": "seg-18",
+      "from_id": "agriculture_college",
+      "to_id": "district_court",
+      "approx_sec": 139,
+      "distance_km": 1.38,
+      "elevated": true,
+      "pass_through_ids": [
+        "shivaji_nagar"
+      ],
+      "pack_file": "packs/seg-18.json"
+    }
+  ]
+}

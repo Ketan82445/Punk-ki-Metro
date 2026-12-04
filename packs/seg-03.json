@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-03",
+  "from": "Maan Bus Depot",
+  "to": "Hinjawadi Phase II Circle II",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-03-f1",
+      "text": {
+        "en": "Rajiv Gandhi Infotech Park across Hinjawadi and Maan spans about 2,800 acres developed by the Maharashtra Industrial Development Corporation.",
+        "hi": "हिंजवडी और मान में फैला राजीव गांधी इन्फोटेक पार्क लगभग 2,800 एकड़ में महाराष्ट्र औद्योगिक विकास निगम द्वारा विकसित किया गया है।",
+        "mr": "हिंजवडी आणि मान परिसरात पसरलेला राजीव गांधी इन्फोटेक पार्क महाराष्ट्र औद्योगिक विकास महामंडळाने सुमारे २,८०० एकरांवर विकसित केला आहे."
+      },
+      "then_vs_now": "Drylands and village farms before 1998; now a 2,800-acre planned tech zone.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-03-f2",
+      "text": {
+        "en": "Originally earmarked for a cooperative sugar factory, the Hinjawadi land was redirected in the 1990s toward information technology.",
+        "hi": "शुरुआत में यह जमीन एक सहकारी चीनी मिल के लिए तय थी, जिसे 1990 के दशक में आईटी पार्क की ओर मोड़ा गया।",
+        "mr": "सुरुवातीला ही जमीन सहकारी साखर कारखान्यासाठी निश्चित केली होती, मात्र १९९० च्या दशकात ती आयटी पार्ककडे वळवण्यात आली."
+      },
+      "then_vs_now": "Planned agro-sugar factory site in the 1990s; became one of India's largest software hubs.",
+      "source_title": "The Origin Story of Pune's Famed Hinjawadi IT Park - Free Press Journal",
+      "source_url": "https://www.freepressjournal.in/pune/the-origin-story-of-punes-famed-hinjawadi-it-park-how-a-tech-hub-emerged-at-a-sugar-factory-site-2",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-03-f3",
+      "text": {
+        "en": "Pune Metro Line 3 was developed via a PMRDA public-private partnership with Pune IT City Metro Rail Limited, a Tata-Siemens venture.",
+        "hi": "पुणे मेट्रो लाइन 3 को पीएमआरडीए ने टाटा और सीमेंस के संयुक्त उपक्रम पुणे आईटी सिटी मेट्रो रेल लिमिटेड के साथ पीपीपी मॉडल पर बनाया।",
+        "mr": "पुणे मेट्रो लाईन ३ हा प्रकल्प पीएमआरडीएने टाटा आणि सिमेन्सच्या संयुक्त कंपनीसह सार्वजनिक-खासगी भागीदारीतून उभारला आहे."
+      },
+      "then_vs_now": "First PMRDA-led PPP metro corridor in the region, distinct from Maha Metro's Lines 1 and 2.",
+      "source_title": "Pune Metro Line 3 - PMRDA",
+      "source_url": "https://www.pmrda.gov.in/en/pune-metro-line-3/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "network": "Pune Metro",
+  "color_source": "Sampled directly from the official Pune Metro network map image",
+  "lines": [
+    {
+      "id": "pink",
+      "name": "Pink Line (Line 3 / Puneri Metro)",
+      "operator": "PMRDA / Pune IT City Metro Rail Ltd (Tata-Siemens JV)",
+      "color_hex": "#BC2C78",
+      "accent_hex": "#BC2C78",
+      "status": "operational_partial",
+      "grade": "elevated",
+      "route_summary": "Maan (Megapolis Circle) ↔ District Court",
+      "length_km": 23.3,
+      "total_stations": 23,
+      "operational_stations": 19,
+      "closed_pass_through_stations": 4,
+      "ordered_station_ids": [
+        "maan_megapolis_circle",
+        "maan_midc_circle_phase_2",
+        "maan_bus_depot",
+        "hinjawadi_phase_2_circle_2",
+        "hinjawadi_phase_2_circle_1",
+        "padmabhushan_chowk",
+        "shivaji_maharaj_chowk_hinjawadi",
+        "hinjawadi_phase_1",
+        "wakad_chowk",
+        "balewadi_stadium",
+        "mitcon_balewadi",
+        "rk_laxman_museum_balewadi",
+        "balewadi_high_street",
+        "balewadi_phata",
+        "baner_gaon",
+        "baner_pashan_link_road",
+        "aundh",
+        "sakal_nagar",
+        "sppu",
+        "bhosalenagar_rbi",
+        "agriculture_college",
+        "shivaji_nagar",
+        "district_court"
+      ],
+      "operational_station_ids": [
+        "maan_megapolis_circle",
+        "maan_midc_circle_phase_2",
+        "maan_bus_depot",
+        "hinjawadi_phase_2_circle_2",
+        "hinjawadi_phase_2_circle_1",
+        "padmabhushan_chowk",
+        "shivaji_maharaj_chowk_hinjawadi",
+        "hinjawadi_phase_1",
+        "wakad_chowk",
+        "balewadi_stadium",
+        "mitcon_balewadi",
+        "rk_laxman_museum_balewadi",
+        "balewadi_high_street",
+        "balewadi_phata",
+        "aundh",
+        "sakal_nagar",
+        "sppu",
+        "agriculture_college",
+        "district_court"
+      ],
+      "closed_station_ids": [
+        "baner_gaon",
+        "baner_pashan_link_road",
+        "bhosalenagar_rbi",
+        "shivaji_nagar"
+      ]
+    },
+    {
+      "id": "purple",
+      "name": "Purple Line (Line 1)",
+      "operator": "Maha Metro",
+      "color_hex": "#C864A4",
+      "accent_hex": "#C864A4",
+      "status": "operational",
+      "grade": "elevated_and_underground",
+      "route_summary": "PCMC ↔ Swargate (with Bhakti-Shakti & Katraj extensions)",
+      "interchange_with_pink": [
+        "district_court",
+        "shivaji_nagar"
+      ]
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua Line (Line 2)",
+      "operator": "Maha Metro",
+      "color_hex": "#4EC8F2",
+      "accent_hex": "#4EC8F2",
+      "status": "operational",
+      "grade": "elevated",
+      "route_summary": "Vanaz ↔ Ramwadi (with Chandani Chowk & Vitthalwadi extensions)",
+      "interchange_with_pink": [
+        "district_court"
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange Line",
+      "operator": "Maha Metro",
+      "color_hex": "#F48430",
+      "accent_hex": "#F48430",
+      "status": "under_construction_and_proposed",
+      "grade": "elevated",
+      "route_summary": "Kharadi Bypass ↔ Khadakwasla, Nal Stop ↔ Manik Baug, Hadapsar ↔ Loni Kalbhor / Saswad Road",
+      "interchange_with_pink": []
+    }
+  ]
+}

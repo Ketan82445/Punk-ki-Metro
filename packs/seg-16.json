@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-16",
+  "from": "Sakal Nagar",
+  "to": "Savitribai Phule Pune University (SPPU)",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-16-f1",
+      "text": {
+        "en": "Just south of this stretch lies Pashan Lake, a British-era artificial reservoir built on the Ramnadi River with a 40 sq km catchment.",
+        "hi": "इस हिस्से के ठीक दक्षिण में पाषाण झील है, जिसे ब्रिटिश काल में रामनदी पर 40 वर्ग किमी जलग्रहण क्षेत्र के साथ बनाया गया था।",
+        "mr": "या टप्प्याच्या दक्षिणेस पाषाण तलाव आहे; ब्रिटिश काळात रामनदीवर ४० चौ. किमी पाणलोट क्षेत्रासह हा कृत्रिम तलाव बांधला गेला."
+      },
+      "then_vs_now": "Colonial drinking-water reservoir for Pashan and the Governor's residence; now an urban bird-watching wetland.",
+      "source_title": "Pashan Lake - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pashan_Lake",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-16-f2",
+      "text": {
+        "en": "British-era planners channeled Pashan Lake water to supply some of Pune's most prominent colonial addresses, including the Ganeshkhind Governor's estate.",
+        "hi": "ब्रिटिश काल में पाषाण झील का पानी पुणे के प्रमुख औपनिवेशिक परिसरों, जिनमें गणेशखिंड का गवर्नर निवास शामिल था, तक पहुंचाया जाता था।",
+        "mr": "ब्रिटिश काळात पाषाण तलावाचे पाणी गणेशखिंड येथील गव्हर्नर निवासासह पुण्यातील महत्त्वाच्या प्रशासकीय वास्तूंना पुरवले जात असे."
+      },
+      "then_vs_now": "Strategic colonial water supply pipeline; today a tranquil lake facing rapid urbanization pressures.",
+      "source_title": "Pashan Lake History - The Indian Express",
+      "source_url": "https://indianexpress.com/article/cities/pune/how-pashan-lake-was-once-a-british-era-system-to-provide-water-to-some-of-the-most-powerful-addresses-in-pune-10655388/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-16-f3",
+      "text": {
+        "en": "Near Sakal Nagar on Senapati Bapat Road stands the Chaturshringi Temple, perched on a four-peaked hillock and reached by over 200 steps.",
+        "hi": "सकल नगर के पास सेनापति बापट रोड पर चार चोटियों वाली पहाड़ी पर चतुःशृंगी मंदिर है, जहां 200 से अधिक सीढ़ियां चढ़कर पहुंचते हैं।",
+        "mr": "सकल नगरजवळ सेनापती बापट रस्त्यावरील चार शिखरांच्या टेकडीवर चतुःशृंगी मंदिर असून तेथे २०० हून अधिक पायऱ्या चढून जाता येते."
+      },
+      "then_vs_now": "Peshwa-era hillside shrine on Pune's northwestern edge; today a landmark urban temple above bustling streets.",
+      "source_title": "Chaturshringi Temple - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Chaturshringi_Temple",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

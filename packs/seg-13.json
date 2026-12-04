@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-13",
+  "from": "Balewadi High Street",
+  "to": "Balewadi Phata",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-13-f1",
+      "text": {
+        "en": "Balewadi Phata sits right where the Balewadi suburb meets Baner along the Western Metropolitan Corridor connecting toward Pune University.",
+        "hi": "बालेवाड़ी फाटा उस बिंदु पर स्थित है जहां बालेवाड़ी उपनगर पुणे विश्वविद्यालय की ओर जाने वाले बाणेर कॉरिडोर से मिलता है।",
+        "mr": "बालेवाडी फाटा हा बालेवाडी उपनगराला पुणे विद्यापीठाकडे जाणाऱ्या बाणेर मार्गाशी जोडणारा महत्त्वाचा टप्पा आहे."
+      },
+      "then_vs_now": "Once a rural turnoff between two fringe villages; today a busy commercial junction.",
+      "source_title": "Balewadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Balewadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-13-f2",
+      "text": {
+        "en": "Just south of Balewadi Phata flows the Ramnadi River, which runs from Bavdhan through Pashan and Baner before joining the Mula River.",
+        "hi": "बालेवाड़ी फाटा के दक्षिण में रामनदी बहती है, जो बावधन से पाषाण और बाणेर होते हुए मूला नदी में मिलती है।",
+        "mr": "बालेवाडी फाट्याच्या दक्षिणेस रामनदी वाहते; ही नदी बावधनहून पाषाण व बाणेरमार्गे पुढे मुळा नदीला जाऊन मिळते."
+      },
+      "then_vs_now": "Seasonal Sahyadri stream supporting fields; now bordered by dense urban apartments and roads.",
+      "source_title": "Ramnadi & Pashan Lake - Living Waters Museum",
+      "source_url": "https://punyachepaani.livingwatersmuseum.org/story/ramnadi-pashan-lake/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-13-f3",
+      "text": {
+        "en": "Balewadi Phata opened alongside Balewadi High Street in late November 2026, bringing Pink Line service into Baner's western edge.",
+        "hi": "बालेवाड़ी फाटा नवंबर 2026 के अंत में बालेवाड़ी हाई स्ट्रीट के साथ खुला, जिससे बाणेर के पश्चिमी छोर तक मेट्रो सेवा पहुंची।",
+        "mr": "नोव्हेंबर २०२६ च्या अखेरीस बालेवाडी हाय स्ट्रीटसोबत बालेवाडी फाटा स्थानक सुरू झाले आणि बाणेरच्या पश्चिम सीमेवर मेट्रो पोहोचली."
+      },
+      "then_vs_now": "Unopened during early November 2026 trials; now an active passenger boarding stop.",
+      "source_title": "Pune Metro Line 3 Set for November 3 Launch - Construction Mirror",
+      "source_url": "https://constructionmirror.com/pune-metro-line-3-set-for-november-3-launch-connecting-hinjewadi-with-shivajinagar/",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

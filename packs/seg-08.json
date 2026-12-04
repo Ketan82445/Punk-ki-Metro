@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-08",
+  "from": "Hinjawadi Phase I",
+  "to": "Wakad Chowk",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-08-f1",
+      "text": {
+        "en": "Before the IT boom, Wakad's fertile black soil produced sugarcane, groundnut, and onion, with village life centered around the Mhatoba temple Jatra.",
+        "hi": "आईटी बूम से पहले वाकड की काली उपजाऊ मिट्टी में गन्ना, मूंगफली और प्याज उगता था, और जीवन म्हातोबा मंदिर की यात्रा के इर्द-गिर्द था।",
+        "mr": "आयटी पार्कपूर्वी वाकडच्या सुपीक काळ्या मातीत ऊस, भुईमूग आणि कांदा पिकवला जात असे आणि गावचे जीवन म्हातोबाच्या यात्रेभोवती फिरत असे."
+      },
+      "then_vs_now": "Agrarian sugarcane and onion farms; now one of Pimpri-Chinchwad's fastest-growing residential hubs.",
+      "source_title": "Wakad - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Wakad",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-08-f2",
+      "text": {
+        "en": "Wakad sits within Pimpri-Chinchwad Municipal Corporation limits, bordered by the Mumbai-Pune Expressway to the west and Mula River to the south.",
+        "hi": "वाकड पिंपरी-चिंचवड महानगरपालिका क्षेत्र में आता है, जिसके पश्चिम में मुंबई-पुणे एक्सप्रेसवे और दक्षिण में मूला नदी बहती है।",
+        "mr": "वाकड हे पिंपरी-चिंचवड महापालिकेच्या हद्दीत येत असून त्याच्या पश्चिमेस मुंबई-पुणे द्रुतगती महामार्ग आणि दक्षिणेस मुळा नदी आहे."
+      },
+      "then_vs_now": "Quiet riverbank village on PCMC's edge; today a dense expressway-adjacent cosmopolitan suburb.",
+      "source_title": "Wakad - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Wakad",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-08-f3",
+      "text": {
+        "en": "Wakad connects three major Bus Rapid Transit corridors—Nashik Phata–Wakad, Aundh–Ravet, and Kalewadi Phata–Dehu Alandi—with Pink Line metro.",
+        "hi": "वाकड तीन प्रमुख बीआरटी मार्गों—नासिक फाटा-वाकड, औंध-रावेत और कालेवाड़ी फाटा-देहू आलंदी—को पिंक लाइन मेट्रो से जोड़ता है।",
+        "mr": "वाकड हे नाशिक फाटा-वाकड, औंध-रावेत आणि काळेवाडी फाटा-देहू आळंदी या तीन बीआरटी मार्गांना पिंक लाईन मेट्रोशी जोडते."
+      },
+      "then_vs_now": "Rural cart tracks to a multi-corridor BRT and elevated metro interchange point.",
+      "source_title": "Wakad - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Wakad",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

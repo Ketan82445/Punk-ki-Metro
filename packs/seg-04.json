@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-04",
+  "from": "Hinjawadi Phase II Circle II",
+  "to": "Hinjawadi Phase II Circle I",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-04-f1",
+      "text": {
+        "en": "Today Rajiv Gandhi Infotech Park hosts offices of over 800 technology and business firms across its three expanding phases.",
+        "hi": "आज राजीव गांधी इन्फोटेक पार्क के तीन चरणों में 800 से अधिक प्रौद्योगिकी और व्यावसायिक कंपनियों के कार्यालय स्थित हैं।",
+        "mr": "आज राजीव गांधी इन्फोटेक पार्कच्या तीन टप्प्यांमध्ये ८०० हून अधिक तंत्रज्ञान आणि व्यावसायिक कंपन्यांची कार्यालये आहेत."
+      },
+      "then_vs_now": "A single pioneer plot in the late 1990s; over 800 corporate offices today.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-04-f2",
+      "text": {
+        "en": "Phase 2 expanded MIDC's footprint beyond the highway edge, bringing large enterprise campuses and mixed residential-commercial support zones.",
+        "hi": "फेज 2 ने एमआईडीसी के दायरे को हाईवे से आगे बढ़ाया, जिससे बड़े कॉर्पोरेट कैंपस और सहायक आवासीय क्षेत्र विकसित हुए।",
+        "mr": "फेज २ मुळे एमआयडीसीचा विस्तार महामार्गापलीकडे झाला आणि मोठे कॉर्पोरेट कॅम्पस व निवासी-व्यावसायिक परिसर उभारले गेले."
+      },
+      "then_vs_now": "Outer grazing hills around Phase 2 circles; now dense multi-building enterprise campuses.",
+      "source_title": "About RGIP - Hinjawadi Industries Association",
+      "source_url": "https://hiapune.in/about-rgip.html",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-04-f3",
+      "text": {
+        "en": "Phase 1 commercial service on the Pink Line launched on 4 November 2026 after virtual inauguration on 3 November 2026.",
+        "hi": "पिंक लाइन पर यात्री सेवा 3 नवंबर 2026 को वर्चुअल उद्घाटन के बाद 4 नवंबर 2026 को आधिकारिक रूप से शुरू हुई।",
+        "mr": "पिंक लाईनवरील प्रवासी सेवा ३ नोव्हेंबर २०२६ रोजी उद्घाटनानंतर ४ नोव्हेंबर २०२६ पासून अधिकृतपणे सुरू झाली."
+      },
+      "then_vs_now": "Awarded in October 2018 for phased construction; operating passenger trains since November 2026.",
+      "source_title": "Pink Line (Pune Metro) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pink_Line_(Pune_Metro)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

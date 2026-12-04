@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-01",
+  "from": "Maan (Megapolis Circle)",
+  "to": "Maan MIDC Circle Phase II",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-01-f1",
+      "text": {
+        "en": "Maan was a quiet rural village until the 2000s, when multinational IT campuses and residential high-rises transformed it into an urban hub.",
+        "hi": "2000 के दशक तक मान एक शांत ग्रामीण इलाका था, जिसके बाद बहुराष्ट्रीय आईटी कंपनियों और ऊंची आवासीय इमारतों ने इसे शहरी केंद्र बना दिया।",
+        "mr": "२००० च्या दशकापर्यंत मान हे एक शांत ग्रामीण गाव होते; त्यानंतर बहुराष्ट्रीय आयटी कंपन्या आणि उंच निवासी इमारतींमुळे त्याचे शहरी केंद्रात रूपांतर झाले."
+      },
+      "then_vs_now": "Rural agricultural village before the 2000s; now hosts high-rise townships and Megapolis Circle.",
+      "source_title": "Maan, Pune - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Maan%2C_Pune",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-01-f2",
+      "text": {
+        "en": "Parts of Rajiv Gandhi Infotech Park Phase 2 and Phase 3 lie inside Maan under the Pune Metropolitan Region Development Authority.",
+        "hi": "राजीव गांधी इन्फोटेक पार्क के फेज 2 और फेज 3 के हिस्से मान क्षेत्र में स्थित हैं, जो पीएमआरडीए के प्रशासनिक नियंत्रण में आता है।",
+        "mr": "राजीव गांधी इन्फोटेक पार्कच्या फेज २ आणि फेज ३ चे काही भाग मान परिसरात असून हा भाग पीएमआरडीएच्या प्रशासनाखाली येतो."
+      },
+      "then_vs_now": "Village panchayat limits then; now part of PMRDA-administered IT expansion zones.",
+      "source_title": "Maan, Pune - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Maan%2C_Pune",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-01-f3",
+      "text": {
+        "en": "Maan marks the western terminus of Pune Metro's 23.3 km elevated Pink Line linking Hinjawadi's IT corridor directly to District Court.",
+        "hi": "मान पुणे मेट्रो की 23.3 किमी लंबी एलिवेटेड पिंक लाइन का पश्चिमी टर्मिनस है, जो हिंजवडी को सीधे डिस्ट्रिक्ट कोर्ट से जोड़ता है।",
+        "mr": "मान हे पुणे मेट्रोच्या २३.३ किमी लांबीच्या एलिव्हेटेड पिंक लाईनचे पश्चिम टर्मिनस असून ते हिंजवडीला थेट जिल्हा न्यायालयाशी जोडते."
+      },
+      "then_vs_now": "Once reliant only on village roads and buses; now anchored by a driverless-ready elevated metro terminal.",
+      "source_title": "Pink Line (Pune Metro) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pink_Line_(Pune_Metro)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}

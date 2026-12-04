@@ -1,0 +1,52 @@
+{
+  "segment_id": "seg-02",
+  "from": "Maan MIDC Circle Phase II",
+  "to": "Maan Bus Depot",
+  "direction": "bidirectional",
+  "grade": "elevated",
+  "closed_pass_throughs": [],
+  "facts": [
+    {
+      "id": "seg-02-f1",
+      "text": {
+        "en": "MIDC allocated 55 acres in Hinjawadi to build the Pink Line's metro car shed depot, supporting operations across all 23 stations.",
+        "hi": "एमआईडीसी ने पिंक लाइन के मेट्रो कार शेड डिपो के लिए हिंजवडी में 55 एकड़ जमीन दी, जिससे पूरी लाइन का संचालन होता है।",
+        "mr": "पिंक लाईनच्या मेट्रो कार शेड डेपोसाठी एमआयडीसीने हिंजवडीमध्ये ५५ एकर जमीन दिली असून त्यातून संपूर्ण मार्गिकेचे संचालन होते."
+      },
+      "then_vs_now": "Unbuilt MIDC reserve land earlier; now houses the Pink Line depot and operations yard.",
+      "source_title": "Pink Line (Pune Metro) - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pink_Line_(Pune_Metro)",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-02-f2",
+      "text": {
+        "en": "The Hinjawadi IT Park area handles roughly 240,000 daily commuters, prompting peak-hour bans on heavy motor vehicles to ease congestion.",
+        "hi": "हिंजवडी आईटी पार्क में रोजाना लगभग 2.4 लाख कर्मचारी आते-जाते हैं, जिसके चलते पीक आवर्स में भारी वाहनों पर रोक लगाई गई।",
+        "mr": "हिंजवडी आयटी पार्कमध्ये दररोज सुमारे २.४ लाख कर्मचारी ये-जा करतात, त्यामुळे गर्दीच्या वेळेत जड वाहनांना बंदी घालण्यात आली."
+      },
+      "then_vs_now": "Sparse rural traffic in the 1990s; today a 240,000-commuter daily corridor now relieved by Line 3.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    },
+    {
+      "id": "seg-02-f3",
+      "text": {
+        "en": "PMPML operates dedicated bus and night routes from Hinjawadi to Pune Station, Airport, Katraj, and Hadapsar, feeding this metro stretch.",
+        "hi": "पीएमपीएमएल हिंजवडी से पुणे स्टेशन, एयरपोर्ट, कात्रज और हडपसर के लिए बस और रात्रि सेवाएं चलाती है, जो इस मेट्रो से जुड़ती हैं।",
+        "mr": "पीएमपीएमएल हिंजवडीतून पुणे स्टेशन, विमानतळ, कात्रज आणि हडपसरकडे बस व रात्रीच्या सेवा चालवते, ज्या या मेट्रोला जोडल्या जातात."
+      },
+      "then_vs_now": "Isolated Mulshi-edge farmlands previously; today a multimodal bus-and-metro transit node.",
+      "source_title": "Hinjawadi - Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hinjawadi",
+      "place_id": null,
+      "verified": true,
+      "marathi_reviewed": false
+    }
+  ]
+}
