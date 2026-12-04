@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-server
+.git
+.env
+ALL DOCUMENT TRASH
+ui-ux-pro-max-skill
+react
+animate.css
+*.zip
+*.tar.gz
+.~lock.*
+__pycache__

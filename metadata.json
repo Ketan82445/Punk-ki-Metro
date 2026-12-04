@@ -1,0 +1,8 @@
+{
+  "name": "PETH — Place Explainer for Transit & Heritage",
+  "description": "Pune Metro Window Seat Time Machine powered by Gemini, Google Search & Maps grounding, and multilingual TTS.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

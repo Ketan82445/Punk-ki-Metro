@@ -9,12 +9,14 @@
 - **Camera "Ask What You See" & Receipts Mode:** Runs real parallel Gemini calls (`Promise.all`) comparing **Ungrounded** vs **Google Search + Google Maps Grounded** responses side-by-side with clickable source chips.
 - **4s Skippable SVG Opening Intro & Accessibility:** Layered tappable Pune heritage skyline, `Audio-First` large high-contrast mode, `Quick Commuter` vs `Explorer` depth toggle, and Desktop Projector `Mobile Frame` split view.
 
-## Run Locally
+## Run Locally / Google AI Studio Build
 ```bash
 npm install
-cp .env.example .env   # Add GEMINI_API_KEY
-npm run dev            # Runs Express API (8080) + Vite (5173)
+cp .env.example .env   # Add GEMINI_API_KEY (or set API_KEY in AI Studio Secrets)
+npm run dev            # Unified Express API + Vite dev server on http://localhost:3000 (or $PORT)
 ```
+
+In Google AI Studio Build (`ai.studio`), click **`+` → Import from GitHub** and select `Ketan82445/Punk-ki-Metro`. Set `GEMINI_API_KEY` in AI Studio Secrets, then click **Publish** to deploy straight to Google Cloud Run.
 
 ## Production Build & Cloud Run Deploy
 ```bash

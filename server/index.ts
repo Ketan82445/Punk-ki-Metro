@@ -10,6 +10,7 @@ import {
   extractJson,
   generateGrounded,
   generateTtsAudio,
+  getApiKey,
   getClient,
   getModelChain,
   getTtsModelChain,
@@ -19,6 +20,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+
+function loadLocalEnv(): void {
+  const envPath = path.join(ROOT_DIR, '.env');
+  if (!fs.existsSync(envPath)) return;
+  const content = fs.readFileSync(envPath, 'utf-8');
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq <= 0) continue;
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
+loadLocalEnv();
 
 const app = express();
 app.use(express.json({ limit: '4mb' }));
@@ -84,7 +104,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     ok: true,
     service: 'peth',
-    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    hasGeminiKey: Boolean(getApiKey()),
     models: getModelChain(),
     ttsModels: getTtsModelChain(),
     hasMapsPlacesKey: Boolean(process.env.GOOGLE_MAPS_API_KEY?.trim()),
@@ -522,14 +542,28 @@ Rules:
   }
 });
 
-if (fs.existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR));
-  app.get('/{*splat}', (_req: Request, res: Response) => {
-    res.sendFile(path.join(DIST_DIR, 'index.html'));
+async function startServer() {
+  const isProd = process.env.NODE_ENV === 'production';
+  const port = Number(process.env.PORT) || (isProd ? 8080 : 3000);
+
+  if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      root: ROOT_DIR,
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else if (fs.existsSync(DIST_DIR)) {
+    app.use(express.static(DIST_DIR));
+    app.get('/{*splat}', (_req: Request, res: Response) => {
+      res.sendFile(path.join(DIST_DIR, 'index.html'));
+    });
+  }
+
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`PETH server (${isProd ? 'production' : 'dev'}) listening on http://0.0.0.0:${port}`);
   });
 }
 
-const port = Number(process.env.PORT) || 8080;
-app.listen(port, '0.0.0.0', () => {
-  console.log(`PETH server listening on http://0.0.0.0:${port}`);
-});
+void startServer();

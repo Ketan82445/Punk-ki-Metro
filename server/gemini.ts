@@ -46,8 +46,12 @@ export function getTtsModelChain(): string[] {
   );
 }
 
+export function getApiKey(): string {
+  return process.env.GEMINI_API_KEY?.trim() || process.env.API_KEY?.trim() || '';
+}
+
 export function getClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = getApiKey();
   if (!apiKey) return null;
   return new GoogleGenAI({ apiKey });
 }
