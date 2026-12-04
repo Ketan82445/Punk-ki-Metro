@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development tsx watch server/index.ts",
+    "dev": "NODE_ENV=development tsx server/index.ts",
     "build": "vite build && tsc -p tsconfig.server.json",
     "start": "NODE_ENV=production node dist-server/index.js",
+    "lint": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {
-    "@google/genai": "^1.30.0",
+    "@google/genai": "^3.7.0",
     "animate.css": "^4.1.1",
     "express": "^5.1.0",
     "lucide-react": "^0.555.0",

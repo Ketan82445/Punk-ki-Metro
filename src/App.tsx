@@ -3,32 +3,29 @@ import {
   Accessibility,
   ArrowLeftRight,
   Compass,
-  Monitor,
-  Smartphone,
-  Sparkles,
+  MapPin,
+  Mountain,
   TrainFront,
   WifiOff,
 } from 'lucide-react';
+import { CorridorAndLandmarks } from './components/CorridorAndLandmarks';
 import { ExitView } from './components/ExitView';
 import { JourneyTelemetryBar } from './components/JourneyTelemetryBar';
 import { MetroWindow } from './components/MetroWindow';
 import { OpeningIntro } from './components/OpeningIntro';
 import { ReceiptsAndAsk } from './components/ReceiptsAndAsk';
 import { StationView } from './components/StationView';
-import { TelemetryDrawer } from './components/TelemetryDrawer';
 import { useAudioQueue } from './hooks/useAudioQueue';
 import { useGeolocation } from './hooks/useGeolocation';
 import {
   AskResponse,
   CommuterMode,
   Direction,
-  FallbackLevel,
   JourneyMode,
   Language,
   LineId,
   NarrateResponse,
   NarrateSentence,
-  TelemetryLog,
 } from './types/peth';
 import { UI_COPY } from './utils/i18n';
 import {
@@ -37,7 +34,6 @@ import {
   LINE_BY_ID,
   PACK_BY_SEGMENT_ID,
   STATION_BY_ID,
-  clearObservedTimings,
   findNearestSegmentMatch,
   getLineSegments,
   getLineStations,
@@ -49,15 +45,14 @@ import {
 } from './utils/transitEngine';
 
 export function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
   const [language, setLanguage] = useState<Language>('en');
   const [lineId, setLineId] = useState<LineId>('pink');
   const [direction, setDirection] = useState<Direction>('outbound');
   const [mode, setMode] = useState<JourneyMode>('in-train');
-  const [autoDetect, setAutoDetect] = useState(true);
   const [audioFirst, setAudioFirst] = useState(false);
   const [commuterMode, setCommuterMode] = useState<CommuterMode>('newcomer');
-  const [desktopLayout, setDesktopLayout] = useState<'mobile-frame' | 'expanded'>('mobile-frame');
+  const [forceOffline, setForceOffline] = useState(false);
 
   const [segmentIndex, setSegmentIndex] = useState(0);
   const [destinationId, setDestinationId] = useState('maan_megapolis_circle');
@@ -77,28 +72,20 @@ export function App() {
   const [liveSentenceIdx, setLiveSentenceIdx] = useState(0);
   const [liveClosingLine, setLiveClosingLine] = useState<string | null>(null);
   const [isClosingActive, setIsClosingActive] = useState(false);
+  const [isNarratingLive, setIsNarratingLive] = useState(false);
   const [recentFactIds, setRecentFactIds] = useState<string[]>([]);
+  const [observedWps, setObservedWps] = useState<Record<Language, number>>({
+    en: 2.5,
+    hi: 2.2,
+    mr: 2.1,
+  });
 
   const [attachedFrame, setAttachedFrame] = useState<string | null>(null);
-  const [receiptsMode, setReceiptsMode] = useState(true);
+  const [receiptsMode, setReceiptsMode] = useState(false);
   const [askLoading, setAskLoading] = useState(false);
   const [askResult, setAskResult] = useState<AskResponse | null>(null);
   const [askError, setAskError] = useState<string | null>(null);
   const [serverAvailable, setServerAvailable] = useState(false);
-
-  const [telemetry, setTelemetry] = useState<TelemetryLog>({
-    fallbackLevel: 3,
-    fallbackLabel: 'Cached Verified Pack',
-    activeModel: 'gemini-3.5-flash-lite',
-    activeTtsModel: 'gemini-3.8-flash-tts',
-    lastNarrateMs: null,
-    lastTtsMs: null,
-    budgetBreakdown: null,
-    observedWps: { en: 2.5, hi: 2.2, mr: 2.1 },
-    groundingChunkCount: 0,
-    forceOffline: false,
-    forceSlowNetwork: false,
-  });
 
   const copy = UI_COPY[language];
   const activeLine = LINE_BY_ID[lineId];
@@ -114,10 +101,7 @@ export function App() {
     [activeSegment]
   );
 
-  const { seconds: targetSegSec, isObserved: isObservedTiming } = getSegmentTargetSeconds(
-    activeSegment,
-    observedTimings
-  );
+  const { seconds: targetSegSec } = getSegmentTargetSeconds(activeSegment, observedTimings);
   const [etaSeconds, setEtaSeconds] = useState(targetSegSec);
 
   const activePack = PACK_BY_SEGMENT_ID[activeSegment.id] || null;
@@ -128,22 +112,14 @@ export function App() {
   const closingFiredForSegRef = useRef<string | null>(null);
   const narrateInFlightRef = useRef<boolean>(false);
 
-  // Only watch GPS once user exits the opening sequence so permissions never block the 4s SVG intro
   const geo = useGeolocation(!showIntro);
 
-  // Check backend health once on mount
   useEffect(() => {
     fetch('/api/health')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.ok) {
           setServerAvailable(Boolean(data.hasGeminiKey));
-          setTelemetry((prev) => ({
-            ...prev,
-            activeModel: data.models?.[0] || prev.activeModel,
-            activeTtsModel: data.ttsModels?.[0] || prev.activeTtsModel,
-            fallbackLevel: data.hasGeminiKey ? 1 : 3,
-          }));
         }
       })
       .catch(() => {
@@ -151,22 +127,52 @@ export function App() {
       });
   }, []);
 
-  // Reset segment index & default destination when line or direction switches
+  const handleWpsMeasured = useCallback((lang: Language, wps: number) => {
+    setObservedWps((prev) => ({ ...prev, [lang]: wps }));
+  }, []);
+
+  const {
+    audioUnlocked,
+    isSpeaking,
+    unlockAudio,
+    prefetchText,
+    enqueueAndPlay,
+    speakSingle,
+    stopPlayback,
+  } = useAudioQueue({
+    muted,
+    paused,
+    etaSeconds,
+    forceOffline,
+    useServerTts: serverAvailable && !forceOffline,
+    onWpsMeasured: handleWpsMeasured,
+    onActiveIndexChange: (idx) => {
+      if (liveSentences.length > 0) {
+        setLiveSentenceIdx(idx);
+      }
+    },
+  });
+
+  // Reset route state & stop audio when line or direction switches
   useEffect(() => {
+    stopPlayback();
     setSegmentIndex(0);
     setFactCursor(0);
     setLiveSentences([]);
     setIsClosingActive(false);
+    setAskResult(null);
+    setAskError(null);
     closingFiredForSegRef.current = null;
     hopStartAtRef.current = Date.now();
     const stations = getLineStations(lineId, direction);
     if (stations.length > 0) {
       setDestinationId(stations[stations.length - 1].id);
     }
-  }, [lineId, direction]);
+  }, [lineId, direction, stopPlayback]);
 
-  // Reset countdown when segment changes
+  // Reset countdown & stop stale audio when segment changes
   useEffect(() => {
+    stopPlayback();
     setEtaSeconds(targetSegSec);
     setFactCursor(0);
     setLiveSentences([]);
@@ -175,80 +181,62 @@ export function App() {
     setIsClosingActive(false);
     closingFiredForSegRef.current = null;
     hopStartAtRef.current = Date.now();
-  }, [activeSegment.id, targetSegSec]);
+  }, [activeSegment.id, targetSegSec, stopPlayback]);
 
-  const handleWpsMeasured = useCallback((lang: Language, wps: number) => {
-    setTelemetry((prev) => ({
-      ...prev,
-      observedWps: { ...prev.observedWps, [lang]: wps },
-    }));
-  }, []);
+  // Stop simulation & audio cleanly when leaving in-train mode
+  useEffect(() => {
+    if (mode !== 'in-train') {
+      setDemoPlaying(false);
+      stopPlayback();
+    }
+  }, [mode, stopPlayback]);
 
-  const handleTtsMetrics = useCallback(
-    (model: string, latencyMs: number, usingServerTts: boolean) => {
-      setTelemetry((prev) => ({
-        ...prev,
-        activeTtsModel: model,
-        lastTtsMs: latencyMs,
-        fallbackLevel: usingServerTts
-          ? 1
-          : prev.fallbackLevel < 2
-          ? 2
-          : prev.fallbackLevel,
-      }));
-    },
-    []
-  );
-
-  const audioQueue = useAudioQueue({
+  // Pre-fetch closing announcement only when audio has been unlocked and active
+  useEffect(() => {
+    if (
+      showIntro ||
+      mode !== 'in-train' ||
+      !activePack ||
+      muted ||
+      paused ||
+      !audioUnlocked ||
+      !serverAvailable ||
+      forceOffline
+    ) {
+      return;
+    }
+    const closing = liveClosingLine || activePack.closingLine[language];
+    prefetchText(closing, language);
+  }, [
+    activePack,
+    audioUnlocked,
+    forceOffline,
+    language,
+    liveClosingLine,
+    mode,
     muted,
     paused,
-    etaSeconds,
-    forceOffline: telemetry.forceOffline,
-    forceSlowNetwork: telemetry.forceSlowNetwork,
-    onWpsMeasured: handleWpsMeasured,
-    onTtsMetrics: handleTtsMetrics,
-    onActiveIndexChange: (idx) => {
-      if (liveSentences.length > 0) {
-        setLiveSentenceIdx(idx);
-      }
-    },
-  });
+    prefetchText,
+    serverAvailable,
+    showIntro,
+  ]);
 
-  // Pre-fetch closingLine audio at segment start
-  useEffect(() => {
-    if (showIntro || mode !== 'in-train' || !activePack) return;
-    const closing = liveClosingLine || activePack.closingLine[language];
-    audioQueue.prefetchText(closing, language);
-  }, [activePack, audioQueue, language, liveClosingLine, mode, showIntro]);
-
-  // Call live Gemini /api/narrate for runtime ETA-paced narration
   const triggerLiveNarration = useCallback(async () => {
-    if (
-      narrateInFlightRef.current ||
-      telemetry.forceOffline ||
-      !serverAvailable ||
-      etaSeconds < 8
-    ) {
-      // Offline / fallback caption pacing
+    if (narrateInFlightRef.current) return;
+
+    if (forceOffline || !serverAvailable || etaSeconds < 8) {
       if (activeFact) {
         setLiveSentences([]);
-        setTelemetry((prev) => ({
-          ...prev,
-          fallbackLevel: mode === 'station' ? 4 : 3,
-          fallbackLabel: 'Cached Verified Pack',
-        }));
-        if (!paused) {
-          audioQueue.speakSingle(activeFact.text[language], language, false);
-        }
+        setPaused(false);
+        speakSingle(activeFact.text[language], language, false);
       }
       return;
     }
 
     narrateInFlightRef.current = true;
+    setIsNarratingLive(true);
     const controller = new AbortController();
-    const timeoutMs = telemetry.forceSlowNetwork ? 1200 : 7500;
-    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    const timer = window.setTimeout(() => controller.abort(), 12000);
 
     try {
       const resp = await fetch('/api/narrate', {
@@ -263,7 +251,7 @@ export function App() {
           direction,
           language,
           etaSeconds,
-          observedWps: telemetry.observedWps[language],
+          observedWps: observedWps[language],
           lat: geo.lat ?? fromStation.lat,
           lng: geo.lng ?? fromStation.lng,
           commuterMode,
@@ -283,18 +271,8 @@ export function App() {
         ...data.sentences.map((s) => s.factId),
       ]);
 
-      setTelemetry((prev) => ({
-        ...prev,
-        fallbackLevel: 1,
-        fallbackLabel: 'Live Grounded + Gemini TTS',
-        activeModel: data.modelUsed,
-        lastNarrateMs: data.latencyMs,
-        budgetBreakdown: data.budgetBreakdown,
-        groundingChunkCount: data.groundingSources.length,
-      }));
-
       if (!paused && data.sentences.length > 0) {
-        audioQueue.enqueueAndPlay(
+        enqueueAndPlay(
           data.sentences.map((s) => ({
             id: s.factId,
             text: s.text,
@@ -303,50 +281,45 @@ export function App() {
         );
       }
     } catch {
-      // Clean fallback to Level 3 Cached Verified Pack
       setLiveSentences([]);
-      setTelemetry((prev) => ({
-        ...prev,
-        fallbackLevel: 3 as FallbackLevel,
-        fallbackLabel: 'Cached Verified Pack (5s Fallback)',
-      }));
       if (activeFact && !paused) {
-        audioQueue.speakSingle(activeFact.text[language], language, false);
+        speakSingle(activeFact.text[language], language, false);
       }
     } finally {
       window.clearTimeout(timer);
       narrateInFlightRef.current = false;
+      setIsNarratingLive(false);
     }
   }, [
     activeFact,
     activePack,
     activeSegment.id,
     attachedFrame,
-    audioQueue,
     commuterMode,
     direction,
+    enqueueAndPlay,
     etaSeconds,
+    forceOffline,
     fromStation.lat,
     fromStation.lng,
     fromStation.name.en,
     geo.lat,
     geo.lng,
     language,
-    mode,
+    observedWps,
     passThroughStations,
     paused,
     recentFactIds,
     serverAvailable,
-    telemetry.forceOffline,
-    telemetry.forceSlowNetwork,
-    telemetry.observedWps,
+    speakSingle,
     toStation.name.en,
   ]);
 
-  // Countdown tick for Simulator or Timetable Clock + Arrival Closing Line trigger
+  // Countdown tick ONLY during Demo Ride or active live GPS movement
   useEffect(() => {
     if (showIntro || mode !== 'in-train') return;
-    if (!demoPlaying && !geo.isStale && geo.speedMs !== null && geo.speedMs < 1.5) return;
+    const isMovingLive = !geo.isStale && geo.speedMs !== null && geo.speedMs >= 1.5;
+    if (!demoPlaying && !isMovingLive) return;
 
     const tick = window.setInterval(() => {
       setEtaSeconds((prev) => {
@@ -358,7 +331,7 @@ export function App() {
           setIsClosingActive(true);
           const closing = liveClosingLine || activePack?.closingLine[language] || '';
           if (closing && !paused) {
-            audioQueue.speakSingle(closing, language, true);
+            speakSingle(closing, language, true);
           }
         }
 
@@ -367,7 +340,6 @@ export function App() {
             setSegmentIndex((i) => i + 1);
           } else {
             setDemoPlaying(false);
-            if (autoDetect) setMode('exit');
           }
         }
         return next;
@@ -378,8 +350,6 @@ export function App() {
   }, [
     activePack,
     activeSegment.id,
-    audioQueue,
-    autoDetect,
     demoPlaying,
     demoSpeed,
     geo.isStale,
@@ -391,14 +361,16 @@ export function App() {
     paused,
     safeSegmentIdx,
     showIntro,
+    speakSingle,
   ]);
 
-  // Offline auto-advance through cached facts based on word duration
+  // Cycle cached facts gently during Demo Ride
   useEffect(() => {
     if (
       showIntro ||
       mode !== 'in-train' ||
       paused ||
+      !demoPlaying ||
       liveSentences.length > 0 ||
       isClosingActive ||
       !activeFact
@@ -410,9 +382,18 @@ export function App() {
       setFactCursor((c) => c + 1);
     }, sec * 1000);
     return () => window.clearTimeout(timer);
-  }, [activeFact, isClosingActive, language, liveSentences.length, mode, paused, showIntro]);
+  }, [
+    activeFact,
+    demoPlaying,
+    isClosingActive,
+    language,
+    liveSentences.length,
+    mode,
+    paused,
+    showIntro,
+  ]);
 
-  // Live GPS segment snapping + Outbound Stop-Time Logger + Auto State Machine
+  // Live GPS segment snapping
   useEffect(() => {
     if (showIntro || demoPlaying || geo.lat === null || geo.lng === null || geo.isStale) {
       return;
@@ -433,33 +414,15 @@ export function App() {
       const estimatedEta = Math.round(match.distanceToNextM / geo.speedMs);
       setEtaSeconds(Math.max(1, Math.min(600, estimatedEta)));
     }
-
-    if (autoDetect) {
-      const destStation = STATION_BY_ID[destinationId];
-      const distToDest = destStation
-        ? haversineMeters(geo.lat, geo.lng, destStation.lat, destStation.lng)
-        : Infinity;
-
-      if (distToDest <= 150 && (geo.speedMs ?? 0) < 2) {
-        setMode('exit');
-      } else if ((geo.speedMs ?? 0) >= 6) {
-        setMode('in-train');
-      } else if (match.distanceToNearestM <= 120 && (geo.speedMs ?? 0) < 2 && mode === 'station') {
-        setMode('station');
-      }
-    }
   }, [
     activeSegment.id,
-    autoDetect,
     demoPlaying,
-    destinationId,
     direction,
     geo.isStale,
     geo.lat,
     geo.lng,
     geo.speedMs,
     lineSegments,
-    mode,
     safeSegmentIdx,
     showIntro,
   ]);
@@ -472,25 +435,22 @@ export function App() {
       const endIdx = lineSegments.findIndex((s) => s.toId === stationId);
       if (endIdx !== -1) setSegmentIndex(endIdx);
     }
-  };
-
-  const handleLogHopNow = () => {
-    const elapsed = Math.max(40, Math.round((Date.now() - hopStartAtRef.current) / 1000));
-    setObservedTimings(saveObservedTiming(activeSegment.id, elapsed));
-    hopStartAtRef.current = Date.now();
+    if (mode === 'exit') {
+      setDestinationId(stationId);
+    }
   };
 
   const handleAskSubmit = async (question: string) => {
-    audioQueue.unlockAudio();
-    if (telemetry.forceOffline) {
-      setAskError('Offline mode active — reconnect to query Gemini Search & Maps.');
+    unlockAudio();
+    if (forceOffline) {
+      setAskError('Offline mode is enabled. Turn off Offline Mode to ask live questions.');
       return;
     }
 
     setAskLoading(true);
     setAskError(null);
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 9000);
+    const timer = window.setTimeout(() => controller.abort(), 14000);
 
     try {
       const resp = await fetch('/api/ask', {
@@ -500,9 +460,9 @@ export function App() {
         body: JSON.stringify({
           question,
           segmentId: activeSegment.id,
-          stationName: toStation.name.en,
-          lat: geo.lat ?? toStation.lat,
-          lng: geo.lng ?? toStation.lng,
+          stationName: mode === 'exit' ? currentStationForView.name.en : toStation.name.en,
+          lat: geo.lat ?? (mode === 'exit' ? currentStationForView.lat : toStation.lat),
+          lng: geo.lng ?? (mode === 'exit' ? currentStationForView.lng : toStation.lng),
           language,
           frameBase64: attachedFrame ?? undefined,
           receiptsMode,
@@ -511,15 +471,21 @@ export function App() {
       });
       if (!resp.ok) {
         const errBody = await resp.json().catch(() => ({}));
-        throw new Error(errBody.error || 'Ask endpoint unavailable');
+        if (resp.status === 503) {
+          throw new Error(
+            'Live Q&A needs a Gemini API key. Select one in Settings > Secrets to enable live answers.'
+          );
+        }
+        throw new Error(errBody.error || 'Could not reach the guide service.');
       }
       const data = (await resp.json()) as AskResponse;
+      setServerAvailable(true);
       setAskResult(data);
     } catch (err) {
       setAskError(
         err instanceof Error
-          ? `${err.message} (Set GEMINI_API_KEY on server for live grounded Q&A)`
-          : 'Live Gemini query unavailable; offline verified pack active.'
+          ? err.message
+          : 'Unable to fetch a live answer right now. Please try again.'
       );
     } finally {
       window.clearTimeout(timer);
@@ -537,130 +503,96 @@ export function App() {
       ? haversineMeters(geo.lat, geo.lng, toStation.lat, toStation.lng)
       : Math.round(activeSegment.distanceKm * 1000 * (etaSeconds / Math.max(1, targetSegSec)));
 
-  const currentStationForView = mode === 'exit' ? STATION_BY_ID[destinationId] || toStation : fromStation;
-  const observedCount = Object.keys(observedTimings).length;
+  const currentStationForView =
+    mode === 'exit' ? STATION_BY_ID[destinationId] || fromStation : fromStation;
+
+  const navItems: Array<{ id: JourneyMode; label: string; icon: typeof TrainFront }> = [
+    { id: 'station', label: copy.modeStation, icon: MapPin },
+    { id: 'in-train', label: copy.modeInTrain, icon: TrainFront },
+    { id: 'exit', label: copy.modeExit, icon: Compass },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100">
+    <div className="min-h-screen bg-[#090D16] text-slate-100 pb-20 md:pb-8">
       {showIntro && (
         <OpeningIntro
           language={language}
           lineColor={activeLine.color}
           landmarks={LANDMARKS}
           onDone={() => {
-            audioQueue.unlockAudio();
+            unlockAudio();
             setShowIntro(false);
           }}
         />
       )}
 
-      {/* Top Sticky Navbar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0B0F17]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* Custom Geometric PETH Emblem (Zero official Metro/PMC logos) */}
-            <div className="flex items-center gap-2.5">
-              <div
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-slate-900 shadow"
-                style={{ borderColor: activeLine.color }}
-              >
-                <TrainFront className="h-5 w-5" style={{ color: activeLine.color }} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="text-sm font-extrabold tracking-wide text-white">
-                    {copy.appTitle}
-                  </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-slate-300">
-                    {serverAvailable && !telemetry.forceOffline ? (
-                      <>
-                        <Sparkles className="h-2.5 w-2.5 text-emerald-400" />
-                        <span>Live Gemini</span>
-                      </>
-                    ) : (
-                      <>
-                        <WifiOff className="h-2.5 w-2.5 text-amber-300" />
-                        <span>Offline: Text Mode</span>
-                      </>
-                    )}
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-400">{copy.subtitle}</p>
-              </div>
-            </div>
-
-            {/* Right Controls: Language + Accessibility + Depth + Desktop Frame */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <div className="inline-flex rounded-full border border-white/15 bg-slate-900 p-0.5">
-                {(['en', 'hi', 'mr'] as Language[]).map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    onClick={() => {
-                      audioQueue.unlockAudio();
-                      setLanguage(l);
-                    }}
-                    className={`min-h-[34px] rounded-full px-2.5 text-xs font-bold transition cursor-pointer ${
-                      language === l ? 'text-white' : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                    style={language === l ? { backgroundColor: activeLine.color } : undefined}
-                  >
-                    {l === 'en' ? 'EN' : l === 'hi' ? 'हिं' : 'मरा'}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setAudioFirst((v) => !v)}
-                className={`flex min-h-[36px] items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold cursor-pointer ${
-                  audioFirst
-                    ? 'border-amber-400 bg-amber-950/50 text-amber-200'
-                    : 'border-white/15 bg-slate-900 text-slate-300'
-                }`}
-                title="Large text, high-contrast captions & screen-reader live mode"
-              >
-                <Accessibility className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{copy.audioFirst}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setCommuterMode((m) => (m === 'daily' ? 'newcomer' : 'daily'))
-                }
-                className="min-h-[36px] rounded-full border border-white/15 bg-slate-900 px-2.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-              >
-                {commuterMode === 'daily' ? copy.quickCommuter : copy.explorer}
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setDesktopLayout((d) =>
-                    d === 'mobile-frame' ? 'expanded' : 'mobile-frame'
-                  )
-                }
-                className="hidden lg:inline-flex min-h-[36px] items-center gap-1 rounded-full border border-white/15 bg-slate-900 px-2.5 text-[11px] font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer"
-              >
-                {desktopLayout === 'mobile-frame' ? (
-                  <>
-                    <Smartphone className="h-3.5 w-3.5" />
-                    <span>Mobile Frame</span>
-                  </>
-                ) : (
-                  <>
-                    <Monitor className="h-3.5 w-3.5" />
-                    <span>Expanded</span>
-                  </>
-                )}
-              </button>
-            </div>
+      {/* Minimalist 3-Zone Top Bar */}
+      <header className="sticky top-0 z-30 h-14 border-b border-white/[0.08] bg-[#090D16]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-4">
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <TrainFront className="h-5 w-5" style={{ color: activeLine.color }} />
+            <span className="font-display text-lg font-extrabold tracking-tight text-white whitespace-nowrap">
+              {copy.appTitle}
+            </span>
           </div>
 
-          {/* Line Selector + Direction + 3-Mode Override Tabs */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
+          {/* Zone 2: Primary Journey Mode Navigation (Desktop) */}
+          <nav aria-label="Journey views" className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => {
+              const active = mode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    unlockAudio();
+                    setMode(item.id);
+                  }}
+                  className={`relative flex h-14 items-center text-sm font-medium transition cursor-pointer whitespace-nowrap ${
+                    active ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {active && (
+                    <span
+                      className="absolute inset-x-0 bottom-0 h-0.5 rounded-full"
+                      style={{ backgroundColor: activeLine.color }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Language Switcher */}
+          <div className="inline-flex items-center rounded-xl border border-white/10 bg-[#101624] p-0.5 shrink-0">
+            {(['en', 'hi', 'mr'] as Language[]).map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => {
+                  unlockAudio();
+                  setLanguage(l);
+                }}
+                className={`min-h-[34px] rounded-lg px-2.5 text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+                  language === l ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+                style={language === l ? { backgroundColor: activeLine.color } : undefined}
+              >
+                {l === 'en' ? 'EN' : l === 'hi' ? 'हिं' : 'मरा'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      {/* Route Context Toolbar (Non-Sticky) */}
+      <div className="border-b border-white/[0.06] bg-[#0B101C]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          {/* Line Selector + Direction */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center rounded-xl border border-white/10 bg-[#101624] p-1">
               {LINES.map((line) => {
                 const selected = line.id === lineId;
                 return (
@@ -668,312 +600,225 @@ export function App() {
                     key={line.id}
                     type="button"
                     onClick={() => setLineId(line.id)}
-                    className={`flex min-h-[34px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
                       selected
                         ? 'bg-slate-800 text-white'
-                        : 'border-white/15 bg-slate-900/70 text-slate-400 hover:text-slate-200'
+                        : 'text-slate-400 hover:text-slate-200'
                     }`}
-                    style={selected ? { borderColor: line.color } : undefined}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="h-2 w-2 rounded-full shrink-0"
                       style={{ backgroundColor: line.color }}
                     />
                     <span>{line.shortName}</span>
                   </button>
                 );
               })}
-
-              <button
-                type="button"
-                onClick={() =>
-                  setDirection((d) => (d === 'outbound' ? 'inbound' : 'outbound'))
-                }
-                className="flex min-h-[34px] items-center gap-1 rounded-full border border-white/15 bg-slate-900 px-2.5 text-xs font-medium text-slate-200 hover:bg-slate-800 cursor-pointer"
-              >
-                <ArrowLeftRight className="h-3 w-3" style={{ color: activeLine.color }} />
-                <span>
-                  {lineId === 'pink'
-                    ? direction === 'outbound'
-                      ? copy.toMaan
-                      : copy.toDistrictCourt
-                    : direction === 'outbound'
-                    ? copy.outbound
-                    : copy.inbound}
-                </span>
-              </button>
             </div>
 
-            <nav aria-label="Journey Mode Tabs" className="inline-flex rounded-full border border-white/15 bg-slate-900 p-0.5">
-              {(
-                [
-                  { id: 'station', label: copy.modeStation },
-                  { id: 'in-train', label: copy.modeInTrain },
-                  { id: 'exit', label: copy.modeExit },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    audioQueue.unlockAudio();
-                    setAutoDetect(false);
-                    setMode(tab.id);
-                  }}
-                  className={`min-h-[34px] rounded-full px-3 text-xs font-bold transition cursor-pointer ${
-                    mode === tab.id ? 'text-white shadow' : 'text-slate-400 hover:text-white'
-                  }`}
-                  style={mode === tab.id ? { backgroundColor: activeLine.color } : undefined}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
+            <button
+              type="button"
+              onClick={() =>
+                setDirection((d) => (d === 'outbound' ? 'inbound' : 'outbound'))
+              }
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-[#101624] px-3.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" style={{ color: activeLine.color }} />
+              <span>
+                {lineId === 'pink'
+                  ? direction === 'outbound'
+                    ? copy.toMaan
+                    : copy.toDistrictCourt
+                  : direction === 'outbound'
+                  ? copy.outbound
+                  : copy.inbound}
+              </span>
+            </button>
+          </div>
+
+          {/* Rider Display & Depth Preferences */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setCommuterMode((m) => (m === 'daily' ? 'newcomer' : 'daily'))
+              }
+              className="min-h-[40px] rounded-xl border border-white/10 bg-[#101624] px-3 text-xs font-medium text-slate-300 transition hover:text-white cursor-pointer whitespace-nowrap"
+            >
+              {commuterMode === 'daily' ? copy.quickCommuter : copy.explorer}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAudioFirst((v) => !v)}
+              className={`flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition cursor-pointer whitespace-nowrap ${
+                audioFirst
+                  ? 'border-amber-400/50 bg-amber-950/30 text-amber-200'
+                  : 'border-white/10 bg-[#101624] text-slate-300 hover:text-white'
+              }`}
+              title="Increase text size for easy reading"
+            >
+              <Accessibility className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{copy.audioFirst}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowIntro(true)}
+              className="hidden sm:flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-[#101624] px-3 text-xs font-medium text-slate-300 transition hover:text-white cursor-pointer whitespace-nowrap"
+            >
+              <Mountain className="h-3.5 w-3.5" style={{ color: activeLine.color }} />
+              <span>{copy.replayIntro}</span>
+            </button>
           </div>
         </div>
-      </header>
+      </div>
 
-      {/* Main Content: Responsive Mobile or Desktop Projector Split */}
-      <main
-        className={`mx-auto px-3 py-4 ${
-          desktopLayout === 'mobile-frame'
-            ? 'max-w-6xl lg:grid lg:grid-cols-[410px_1fr] lg:items-start lg:gap-6'
-            : 'max-w-3xl'
-        }`}
-      >
-        {/* Primary Phone View Column */}
-        <div
-          className={`space-y-3 ${
-            desktopLayout === 'mobile-frame'
-              ? 'mx-auto w-full max-w-[410px] lg:rounded-[32px] lg:border lg:border-white/15 lg:bg-[#0D1320] lg:p-3.5 lg:shadow-2xl'
-              : ''
-          }`}
-        >
-          {mode === 'station' && (
-            <StationView
-              language={language}
-              line={activeLine}
-              station={fromStation}
-              nextStation={toStation}
-              pack={activePack}
-              etaToDepartureSec={etaSeconds}
-              onSelectLine={(lid) => setLineId(lid)}
-              onBoardTrain={() => {
-                audioQueue.unlockAudio();
-                setMode('in-train');
-                void triggerLiveNarration();
-              }}
-              onExploreAround={() => {
-                setDestinationId(fromStation.id);
-                setMode('exit');
-              }}
-            />
-          )}
-
-          {mode === 'in-train' && (
-            <>
-              <MetroWindow
+      {/* Main 2-Column Responsive Workspace */}
+      <main className="mx-auto max-w-6xl px-4 py-6">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          {/* Primary Journey Column */}
+          <div className="space-y-4 lg:col-span-7">
+            {mode === 'station' && (
+              <StationView
                 language={language}
                 line={activeLine}
-                segment={activeSegment}
-                fromStation={fromStation}
-                toStation={toStation}
-                passThroughStations={passThroughStations}
-                etaSeconds={etaSeconds}
-                isTunnel={isTunnel}
-                isLiveMode={liveSentences.length > 0}
-                audioFirst={audioFirst}
-                muted={muted}
-                paused={paused}
-                showCaptions={showCaptions}
-                isSpeaking={audioQueue.isSpeaking}
-                captionText={captionText}
-                activeFact={activeFact}
-                activeLiveSentence={activeLiveSentence}
-                isClosingActive={isClosingActive}
-                closingText={closingText}
-                eraView={eraView}
-                onEraViewChange={setEraView}
-                onToggleMuted={() => {
-                  audioQueue.unlockAudio();
-                  setMuted((m) => !m);
-                }}
-                onTogglePaused={() => {
-                  audioQueue.unlockAudio();
-                  setPaused((p) => !p);
-                }}
-                onToggleCaptions={() => setShowCaptions((c) => !c)}
-                onNextFact={() => {
-                  audioQueue.unlockAudio();
-                  setIsClosingActive(false);
-                  if (liveSentences.length > 0 && liveSentenceIdx < liveSentences.length - 1) {
-                    setLiveSentenceIdx((i) => i + 1);
-                  } else {
-                    setLiveSentences([]);
-                    setFactCursor((c) => c + 1);
-                  }
-                }}
-                onNarrateLiveNow={() => {
-                  audioQueue.unlockAudio();
+                station={fromStation}
+                nextStation={toStation}
+                pack={activePack}
+                etaToDepartureSec={etaSeconds}
+                onSelectLine={(lid) => setLineId(lid)}
+                onBoardTrain={() => {
+                  unlockAudio();
+                  setMode('in-train');
                   void triggerLiveNarration();
                 }}
-                onCaptureFrameForAsk={(frame) => {
-                  setAttachedFrame(frame);
-                  void handleAskSubmit("What's outside the metro window right here?");
-                }}
-              />
-
-              <JourneyTelemetryBar
-                language={language}
-                line={activeLine}
-                stations={lineStations}
-                currentStation={fromStation}
-                nextStation={toStation}
-                destinationId={destinationId}
-                etaSeconds={etaSeconds}
-                totalSegmentSeconds={targetSegSec}
-                distanceToNextM={distanceToNextM}
-                speedKmh={geo.speedKmh}
-                isObservedTiming={isObservedTiming}
-                observedCount={observedCount}
-                demoPlaying={demoPlaying}
-                demoSpeed={demoSpeed}
-                autoDetect={autoDetect}
-                onChangeDestination={(id) => setDestinationId(id)}
-                onManualStopSelect={handleManualStopSelect}
-                onToggleDemo={() => {
-                  audioQueue.unlockAudio();
-                  setDemoPlaying((d) => !d);
-                }}
-                onToggleDemoSpeed={() => setDemoSpeed((s) => (s === 1 ? 4 : 1))}
-                onToggleAutoDetect={() => setAutoDetect((a) => !a)}
-                onLogHopNow={handleLogHopNow}
-                onResetObserved={() => {
-                  clearObservedTimings();
-                  setObservedTimings({});
-                }}
-              />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setAutoDetect(false);
+                onExploreAround={() => {
+                  setDestinationId(fromStation.id);
                   setMode('exit');
                 }}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-slate-900 px-4 text-xs font-bold text-slate-100 hover:bg-slate-800 cursor-pointer"
-              >
-                <Compass className="h-4 w-4" style={{ color: activeLine.color }} />
-                <span>{copy.gotOffCta}</span>
-              </button>
-            </>
-          )}
+              />
+            )}
 
-          {mode === 'exit' && (
-            <ExitView
-              language={language}
-              line={activeLine}
-              station={currentStationForView}
-              pack={activePack}
-              forceOffline={telemetry.forceOffline}
-              onSpeakSummary={(txt) => {
-                audioQueue.unlockAudio();
-                audioQueue.speakSingle(txt, language, false);
-              }}
-            />
-          )}
-
-          {/* In mobile/expanded layout, render Ask/Receipts + Telemetry right below */}
-          <div className={desktopLayout === 'mobile-frame' ? 'lg:hidden space-y-3' : 'space-y-3'}>
-            <ReceiptsAndAsk
-              language={language}
-              line={activeLine}
-              attachedFrame={attachedFrame}
-              receiptsMode={receiptsMode}
-              askLoading={askLoading}
-              askResult={askResult}
-              askError={askError}
-              onToggleReceipts={() => setReceiptsMode((r) => !r)}
-              onClearFrame={() => setAttachedFrame(null)}
-              onSubmitQuestion={handleAskSubmit}
-              onSpeakGrounded={(txt) => {
-                audioQueue.unlockAudio();
-                audioQueue.speakSingle(txt, language, false);
-              }}
-            />
-
-            <TelemetryDrawer
-              language={language}
-              lineColor={activeLine.color}
-              telemetry={telemetry}
-              landmarks={LANDMARKS}
-              onToggleForceOffline={() =>
-                setTelemetry((t) => ({
-                  ...t,
-                  forceOffline: !t.forceOffline,
-                  fallbackLevel: !t.forceOffline ? 3 : serverAvailable ? 1 : 3,
-                }))
-              }
-              onToggleForceSlow={() =>
-                setTelemetry((t) => ({ ...t, forceSlowNetwork: !t.forceSlowNetwork }))
-              }
-              onReplayIntro={() => setShowIntro(true)}
-            />
-          </div>
-        </div>
-
-        {/* Desktop Projector Companion Panel (Receipts + Route + Telemetry side-by-side) */}
-        {desktopLayout === 'mobile-frame' && (
-          <aside className="hidden lg:block space-y-4">
-            <div className="rounded-3xl border border-white/10 bg-[#141B29] p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Judge Companion Panel · {activeLine.name[language]}
-                  </span>
-                  <h2 className="text-lg font-extrabold text-white">
-                    Live Receipts, Grounding &amp; Corridor Map
-                  </h2>
-                </div>
-                <span
-                  className="rounded-full px-3 py-1 text-xs font-bold text-white"
-                  style={{ backgroundColor: activeLine.color }}
-                >
-                  {activeLine.tier === 1 ? 'Tier 1 · Verified Pack' : `Tier ${activeLine.tier} Preview`}
-                </span>
-              </div>
-
-              {/* Station Dots Mini-Strip */}
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {lineStations.map((st, idx) => {
-                  const isCurrent = st.id === fromStation.id;
-                  const isNext = st.id === toStation.id;
-                  return (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => handleManualStopSelect(st.id)}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
-                        isCurrent
-                          ? 'text-white shadow'
-                          : isNext
-                          ? 'border-sky-400/60 bg-sky-950/40 text-sky-200'
-                          : st.status === 'closed_passthrough'
-                          ? 'border-dashed border-amber-400/40 bg-slate-900/50 text-amber-300'
-                          : 'border-white/10 bg-slate-900/70 text-slate-400 hover:text-white'
-                      }`}
-                      style={
-                        isCurrent
-                          ? { backgroundColor: activeLine.color, borderColor: activeLine.color }
-                          : undefined
+            {mode === 'in-train' && (
+              <>
+                <MetroWindow
+                  language={language}
+                  line={activeLine}
+                  fromStation={fromStation}
+                  toStation={toStation}
+                  passThroughStations={passThroughStations}
+                  etaSeconds={etaSeconds}
+                  totalSegmentSeconds={targetSegSec}
+                  isTunnel={isTunnel}
+                  isLiveMode={liveSentences.length > 0}
+                  isNarratingLive={isNarratingLive}
+                  audioFirst={audioFirst}
+                  muted={muted}
+                  paused={paused}
+                  showCaptions={showCaptions}
+                  isSpeaking={isSpeaking}
+                  captionText={captionText}
+                  activeFact={activeFact}
+                  activeLiveSentence={activeLiveSentence}
+                  isClosingActive={isClosingActive}
+                  closingText={closingText}
+                  eraView={eraView}
+                  onEraViewChange={setEraView}
+                  onToggleMuted={() => {
+                    unlockAudio();
+                    setMuted((m) => !m);
+                  }}
+                  onTogglePaused={() => {
+                    unlockAudio();
+                    if (!isSpeaking && !paused) {
+                      const textToSpeak = isClosingActive ? closingText : captionText;
+                      if (textToSpeak) {
+                        speakSingle(textToSpeak, language, isClosingActive);
                       }
-                    >
-                      {idx + 1}. {st.name[language]}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                    } else {
+                      setPaused((p) => !p);
+                    }
+                  }}
+                  onToggleCaptions={() => setShowCaptions((c) => !c)}
+                  onNextFact={() => {
+                    unlockAudio();
+                    setIsClosingActive(false);
+                    if (liveSentences.length > 0 && liveSentenceIdx < liveSentences.length - 1) {
+                      setLiveSentenceIdx((i) => i + 1);
+                    } else {
+                      setLiveSentences([]);
+                      setFactCursor((c) => c + 1);
+                    }
+                  }}
+                  onNarrateLiveNow={() => {
+                    unlockAudio();
+                    void triggerLiveNarration();
+                  }}
+                  onCaptureFrameForAsk={(frame) => {
+                    setAttachedFrame(frame);
+                    void handleAskSubmit("What's outside the metro window right here?");
+                  }}
+                />
 
+                <JourneyTelemetryBar
+                  language={language}
+                  line={activeLine}
+                  stations={lineStations}
+                  currentStation={fromStation}
+                  nextStation={toStation}
+                  destinationId={destinationId}
+                  etaSeconds={etaSeconds}
+                  totalSegmentSeconds={targetSegSec}
+                  distanceToNextM={distanceToNextM}
+                  speedKmh={geo.speedKmh}
+                  demoPlaying={demoPlaying}
+                  demoSpeed={demoSpeed}
+                  canPrevSegment={safeSegmentIdx > 0}
+                  canNextSegment={safeSegmentIdx < lineSegments.length - 1}
+                  onPrevSegment={() => setSegmentIndex((i) => Math.max(0, i - 1))}
+                  onNextSegment={() =>
+                    setSegmentIndex((i) => Math.min(lineSegments.length - 1, i + 1))
+                  }
+                  onChangeDestination={(id) => setDestinationId(id)}
+                  onManualStopSelect={handleManualStopSelect}
+                  onToggleDemo={() => {
+                    unlockAudio();
+                    setDemoPlaying((d) => !d);
+                  }}
+                  onToggleDemoSpeed={() => setDemoSpeed((s) => (s === 1 ? 4 : 1))}
+                />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDestinationId(toStation.id);
+                    setMode('exit');
+                  }}
+                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101624] px-4 text-sm font-medium text-slate-200 transition hover:bg-slate-800/80 cursor-pointer"
+                >
+                  <Compass className="h-4 w-4" style={{ color: activeLine.color }} />
+                  <span>{copy.gotOffCta}</span>
+                </button>
+              </>
+            )}
+
+            {mode === 'exit' && (
+              <ExitView
+                language={language}
+                line={activeLine}
+                station={currentStationForView}
+                pack={activePack}
+                forceOffline={forceOffline}
+                serverAvailable={serverAvailable}
+                onSpeakSummary={(txt) => {
+                  unlockAudio();
+                  speakSingle(txt, language, false);
+                }}
+              />
+            )}
+          </div>
+
+          {/* Companion Column: Ask + Route Stops + Landmarks */}
+          <aside className="space-y-4 lg:col-span-5">
             <ReceiptsAndAsk
               language={language}
               line={activeLine}
@@ -986,46 +831,73 @@ export function App() {
               onClearFrame={() => setAttachedFrame(null)}
               onSubmitQuestion={handleAskSubmit}
               onSpeakGrounded={(txt) => {
-                audioQueue.unlockAudio();
-                audioQueue.speakSingle(txt, language, false);
+                unlockAudio();
+                speakSingle(txt, language, false);
               }}
             />
 
-            <TelemetryDrawer
+            <CorridorAndLandmarks
               language={language}
-              lineColor={activeLine.color}
-              telemetry={telemetry}
+              line={activeLine}
+              stations={lineStations}
+              currentStationId={mode === 'exit' ? currentStationForView.id : fromStation.id}
+              nextStationId={toStation.id}
               landmarks={LANDMARKS}
-              onToggleForceOffline={() =>
-                setTelemetry((t) => ({
-                  ...t,
-                  forceOffline: !t.forceOffline,
-                  fallbackLevel: !t.forceOffline ? 3 : serverAvailable ? 1 : 3,
-                }))
-              }
-              onToggleForceSlow={() =>
-                setTelemetry((t) => ({ ...t, forceSlowNetwork: !t.forceSlowNetwork }))
-              }
-              onReplayIntro={() => setShowIntro(true)}
+              onSelectStation={handleManualStopSelect}
+              onOpenSkyline={() => setShowIntro(true)}
             />
           </aside>
-        )}
+        </div>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-4 pb-8 pt-4 text-center text-[11px] text-slate-400">
-        <p>{copy.footerCredit}</p>
-        <div className="mt-2 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setShowIntro(true)}
-            className="underline hover:text-slate-200 cursor-pointer"
-          >
-            {copy.replayIntro}
-          </button>
-          <span>·</span>
-          <span>Zero GPS coordinates stored on server</span>
+      {/* Quiet Footer */}
+      <footer className="mx-auto max-w-6xl border-t border-white/[0.06] px-4 py-6 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p>{copy.footerCredit}</p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setForceOffline((v) => !v)}
+              className={`inline-flex items-center gap-1.5 transition cursor-pointer ${
+                forceOffline ? 'text-amber-300' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <WifiOff className="h-3.5 w-3.5" />
+              <span>{forceOffline ? 'Offline Mode Active' : 'Use Offline Mode'}</span>
+            </button>
+          </div>
         </div>
       </footer>
+
+      {/* Mobile Fixed Thumb-Zone Bottom Tab Bar */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 inset-x-0 z-40 grid h-14 grid-cols-3 border-t border-white/10 bg-[#090D16]/95 backdrop-blur-md md:hidden"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = mode === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                unlockAudio();
+                setMode(item.id);
+              }}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition cursor-pointer ${
+                active ? 'text-white' : 'text-slate-400'
+              }`}
+            >
+              <Icon
+                className="h-5 w-5"
+                style={active ? { color: activeLine.color } : undefined}
+              />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

@@ -3,15 +3,24 @@
 @layer base {
   :root {
     --line-accent: #f91c91;
-    --line-accent-soft: rgba(249, 28, 145, 0.16);
-    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    --line-accent-soft: rgba(249, 28, 145, 0.14);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   }
 
   html,
   body {
     overflow-x: hidden;
-    background-color: #0b0f17;
+    background-color: #090d16;
     color: #f1f5f9;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Noto Sans Devanagari', system-ui, sans-serif;
+    text-wrap: balance;
   }
 
   button:focus-visible,
@@ -97,7 +106,7 @@
 }
 
 .animate-skyline-drift {
-  animation: skyline-drift 18s linear infinite;
+  animation: skyline-drift 22s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

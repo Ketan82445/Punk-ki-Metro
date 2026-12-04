@@ -1,4 +1,4 @@
-import { GoogleGenAI, Modality } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
 export type Language = 'en' | 'hi' | 'mr';
 
@@ -23,30 +23,43 @@ const DEFAULT_WPS: Record<Language, number> = {
   mr: 2.1,
 };
 
-const LANGUAGE_LABELS: Record<Language, string> = {
-  en: 'natural Indian English',
-  hi: 'crisp conversational Hindi in Devanagari script',
-  mr: 'natural authentic Marathi in Devanagari script',
+const TTS_STYLE_BY_LANG: Record<Language, string> = {
+  en: 'Warm, clear Indian English transit guide narrator',
+  hi: 'Warm, conversational Hindi transit guide narrator',
+  mr: 'Warm, authentic Pune Marathi transit guide narrator',
 };
 
+let cachedClientKey = '';
+let cachedClient: GoogleGenAI | null = null;
+let cachedTtsClientKey = '';
+let cachedTtsClient: GoogleGenAI | null = null;
+
+const UNSUPPORTED_MODELS = new Set([
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-2.0-flash',
+  'gemini-2.0-pro',
+  'gemini-2.0-flash-thinking',
+  'gemini-1.5-flash',
+  'gemini-1.5-pro',
+  'gemini-pro',
+]);
+
 export function getModelChain(): string[] {
-  const primary = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
+  const envModel = process.env.GEMINI_MODEL?.trim();
+  const validEnvModel = envModel && !UNSUPPORTED_MODELS.has(envModel) ? envModel : null;
   return Array.from(
-    new Set([primary, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'])
+    new Set([
+      ...(validEnvModel ? [validEnvModel] : []),
+      'gemini-4-hydrogen',
+      'gemini-3.1-flash-lite',
+    ])
   );
 }
 
 export function getTtsModelChain(): string[] {
-  const primary = process.env.GEMINI_TTS_MODEL?.trim() || 'gemini-3.8-flash-tts';
-  return Array.from(
-    new Set([
-      primary,
-      'gemini-3.8-flash-tts',
-      'gemini-3.8-flash-lite-tts',
-      'gemini-3.1-flash-tts-preview',
-      'gemini-2.5-flash-preview-tts',
-    ])
-  );
+  const primary = process.env.GEMINI_TTS_MODEL?.trim() || 'gemini-3.8-flash-lite-tts';
+  return Array.from(new Set([primary, 'gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts']));
 }
 
 export function getApiKey(): string {
@@ -56,7 +69,43 @@ export function getApiKey(): string {
 export function getClient(): GoogleGenAI | null {
   const apiKey = getApiKey();
   if (!apiKey) return null;
-  return new GoogleGenAI({ apiKey });
+  if (cachedClient && cachedClientKey === apiKey) {
+    return cachedClient;
+  }
+  cachedClientKey = apiKey;
+  cachedClient = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+  return cachedClient;
+}
+
+export function getTtsClient(): GoogleGenAI | null {
+  const apiKey = getApiKey();
+  if (!apiKey) return null;
+  if (cachedTtsClient && cachedTtsClientKey === apiKey) {
+    return cachedTtsClient;
+  }
+  cachedTtsClientKey = apiKey;
+  // speechMetadata and speechConfig require v1beta in @google/genai >= 3.0.0
+  cachedTtsClient = new GoogleGenAI({
+    apiKey,
+    apiVersion: 'v1beta',
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
+    },
+  });
+  return cachedTtsClient;
+}
+
+function isGemini4Model(model: string): boolean {
+  return model.startsWith('gemini-4-');
 }
 
 export function computeWordBudget(
@@ -109,7 +158,14 @@ export function extractGroundingSources(response: unknown): GroundingSource[] {
       groundingMetadata?: {
         groundingChunks?: Array<{
           web?: { title?: string; uri?: string };
-          maps?: { title?: string; uri?: string; placeId?: string };
+          maps?: {
+            title?: string;
+            uri?: string;
+            placeId?: string;
+            placeAnswerSources?: {
+              reviewSnippets?: Array<{ uri?: string; title?: string }>;
+            };
+          };
         }>;
       };
     }
@@ -136,6 +192,18 @@ export function extractGroundingSources(response: unknown): GroundingSource[] {
         placeId: chunk.maps.placeId || undefined,
         kind: 'maps',
       });
+    }
+    const snippets = chunk.maps?.placeAnswerSources?.reviewSnippets ?? [];
+    for (const snippet of snippets) {
+      if (snippet.uri && !seen.has(snippet.uri)) {
+        seen.add(snippet.uri);
+        sources.push({
+          title: snippet.title || chunk.maps?.title || 'Google Maps Review',
+          url: snippet.uri,
+          placeId: chunk.maps?.placeId || undefined,
+          kind: 'maps',
+        });
+      }
     }
   }
   return sources;
@@ -181,25 +249,28 @@ export function isQuotaError(err: unknown): boolean {
 export async function generatePlain(
   ai: GoogleGenAI,
   contents: unknown,
-  options?: { jsonSchema?: Record<string, unknown>; preferJsonMime?: boolean; temperature?: number }
+  options?: { jsonSchema?: Record<string, unknown>; preferJsonMime?: boolean }
 ): Promise<{ text: string; modelUsed: string }> {
   const models = getModelChain();
   let lastError: unknown = null;
+
   for (const model of models) {
     try {
-      const config: Record<string, unknown> = {
-        temperature: options?.temperature ?? 0.25,
-      };
+      const config: Record<string, unknown> = {};
+      if (isGemini4Model(model)) {
+        config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+      }
       if (options?.preferJsonMime) {
         config.responseMimeType = 'application/json';
       }
       if (options?.jsonSchema && options?.preferJsonMime) {
         config.responseSchema = options.jsonSchema;
       }
+
       const response = await ai.models.generateContent({
         model,
         contents: contents as never,
-        config: config as never,
+        config: Object.keys(config).length > 0 ? (config as never) : undefined,
       });
       const text = response.text ?? '';
       if (!text.trim()) throw new Error('Empty response text from Gemini');
@@ -217,46 +288,58 @@ export async function generateGrounded(
   options: {
     lat?: number;
     lng?: number;
-    useMaps?: boolean;
+    toolMode?: 'search' | 'maps';
     jsonSchema?: Record<string, unknown>;
     preferJsonMime?: boolean;
   }
 ): Promise<{ text: string; sources: GroundingSource[]; modelUsed: string }> {
   const models = getModelChain();
   const hasCoords = typeof options.lat === 'number' && typeof options.lng === 'number';
+  const mode = options.toolMode ?? 'search';
 
   const attempts: Array<{
     model: string;
-    tools: Array<Record<string, unknown>>;
+    tool: 'maps' | 'search';
     useCoords: boolean;
     useJsonMime: boolean;
     useSchema: boolean;
   }> = [];
 
   for (const model of models) {
-    if (options.useMaps !== false) {
+    if (mode === 'maps') {
+      // googleMaps MUST NOT be combined with googleSearch or responseMimeType/responseSchema
       attempts.push({
         model,
-        tools: [{ googleSearch: {} }, { googleMaps: {} }],
+        tool: 'maps',
         useCoords: hasCoords,
-        useJsonMime: Boolean(options.preferJsonMime),
-        useSchema: Boolean(options.jsonSchema && options.preferJsonMime),
+        useJsonMime: false,
+        useSchema: false,
+      });
+      attempts.push({
+        model,
+        tool: 'search',
+        useCoords: false,
+        useJsonMime: false,
+        useSchema: false,
+      });
+    } else {
+      if (options.preferJsonMime) {
+        attempts.push({
+          model,
+          tool: 'search',
+          useCoords: false,
+          useJsonMime: true,
+          useSchema: Boolean(options.jsonSchema),
+        });
+      }
+      attempts.push({
+        model,
+        tool: 'search',
+        useCoords: false,
+        useJsonMime: false,
+        useSchema: false,
       });
     }
-    attempts.push({
-      model,
-      tools: [{ googleSearch: {} }],
-      useCoords: false,
-      useJsonMime: Boolean(options.preferJsonMime),
-      useSchema: false,
-    });
-    attempts.push({
-      model,
-      tools: [{ googleSearch: {} }],
-      useCoords: false,
-      useJsonMime: false,
-      useSchema: false,
-    });
   }
 
   let lastError: unknown = null;
@@ -264,10 +347,12 @@ export async function generateGrounded(
   for (const attempt of attempts) {
     try {
       const config: Record<string, unknown> = {
-        tools: attempt.tools,
-        temperature: 0.25,
+        tools: attempt.tool === 'maps' ? [{ googleMaps: {} }] : [{ googleSearch: {} }],
       };
-      if (attempt.useCoords && hasCoords) {
+      if (isGemini4Model(attempt.model)) {
+        config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
+      }
+      if (attempt.tool === 'maps' && attempt.useCoords && hasCoords) {
         config.toolConfig = {
           retrievalConfig: {
             latLng: {
@@ -277,11 +362,11 @@ export async function generateGrounded(
           },
         };
       }
-      if (attempt.useJsonMime) {
+      if (attempt.tool === 'search' && attempt.useJsonMime) {
         config.responseMimeType = 'application/json';
-      }
-      if (attempt.useSchema && options.jsonSchema) {
-        config.responseSchema = options.jsonSchema;
+        if (attempt.useSchema && options.jsonSchema) {
+          config.responseSchema = options.jsonSchema;
+        }
       }
 
       const response = await ai.models.generateContent({
@@ -301,8 +386,7 @@ export async function generateGrounded(
       };
     } catch (err) {
       lastError = err;
-      // Fast-fail if Search/Maps grounding quota is 0 on free tier (avoid 15s retry loop)
-      if (isQuotaError(err) && attempt.tools.length === 1 && 'googleSearch' in attempt.tools[0]) {
+      if (isQuotaError(err) && attempt.tool === 'search') {
         break;
       }
     }
@@ -312,24 +396,35 @@ export async function generateGrounded(
 }
 
 export async function generateTtsAudio(
-  ai: GoogleGenAI,
+  ttsAi: GoogleGenAI,
   text: string,
   language: Language,
   voiceName = 'Kore'
 ): Promise<{ wavBuffer: Buffer; modelUsed: string }> {
   const models = getTtsModelChain();
-  const langGuide = LANGUAGE_LABELS[language] ?? LANGUAGE_LABELS.en;
-  const prompt = `Read the following Pune Metro transit narration aloud clearly in ${langGuide}. Do not add extra words:\n\n${text}`;
+  const style = TTS_STYLE_BY_LANG[language] ?? TTS_STYLE_BY_LANG.en;
 
   let lastError: unknown = null;
 
   for (const model of models) {
     try {
-      const response = await ai.models.generateContent({
+      const response = await ttsAi.models.generateContent({
         model,
-        contents: prompt,
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              {
+                text,
+                speechMetadata: {
+                  style,
+                },
+              } as never,
+            ],
+          },
+        ],
         config: {
-          responseModalities: [Modality.AUDIO],
+          responseModalities: ['AUDIO'],
           speechConfig: {
             voiceConfig: {
               prebuiltVoiceConfig: {
@@ -337,7 +432,7 @@ export async function generateTtsAudio(
               },
             },
           },
-        },
+        } as never,
       });
 
       const parts =
@@ -368,13 +463,15 @@ export function buildImageParts(question: string, frameBase64?: string): unknown
   if (!frameBase64) return question;
   const cleaned = frameBase64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '').trim();
   if (!cleaned) return question;
-  return [
-    {
-      inlineData: {
-        mimeType: 'image/jpeg',
-        data: cleaned,
+  return {
+    parts: [
+      {
+        inlineData: {
+          mimeType: 'image/jpeg',
+          data: cleaned,
+        },
       },
-    },
-    { text: question },
-  ];
+      { text: question },
+    ],
+  };
 }

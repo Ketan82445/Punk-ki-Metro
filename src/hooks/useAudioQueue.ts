@@ -13,9 +13,8 @@ interface UseAudioQueueOptions {
   paused: boolean;
   etaSeconds: number;
   forceOffline: boolean;
-  forceSlowNetwork: boolean;
+  useServerTts: boolean;
   onWpsMeasured?: (lang: Language, wps: number) => void;
-  onTtsMetrics?: (model: string, latencyMs: number, usingServerTts: boolean) => void;
   onActiveIndexChange?: (index: number) => void;
   onQueueExhausted?: () => void;
 }
@@ -32,9 +31,8 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
     paused,
     etaSeconds,
     forceOffline,
-    forceSlowNetwork,
+    useServerTts,
     onWpsMeasured,
-    onTtsMetrics,
     onActiveIndexChange,
     onQueueExhausted,
   } = options;
@@ -53,10 +51,9 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
   const mutedRef = useRef<boolean>(muted);
   const pausedRef = useRef<boolean>(paused);
   const forceOfflineRef = useRef<boolean>(forceOffline);
-  const forceSlowRef = useRef<boolean>(forceSlowNetwork);
+  const useServerTtsRef = useRef<boolean>(useServerTts);
   const fallbackTimerRef = useRef<number | null>(null);
   const onWpsMeasuredRef = useRef(onWpsMeasured);
-  const onTtsMetricsRef = useRef(onTtsMetrics);
   const onActiveIndexChangeRef = useRef(onActiveIndexChange);
   const onQueueExhaustedRef = useRef(onQueueExhausted);
 
@@ -64,9 +61,8 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
   mutedRef.current = muted;
   pausedRef.current = paused;
   forceOfflineRef.current = forceOffline;
-  forceSlowRef.current = forceSlowNetwork;
+  useServerTtsRef.current = useServerTts;
   onWpsMeasuredRef.current = onWpsMeasured;
-  onTtsMetricsRef.current = onTtsMetrics;
   onActiveIndexChangeRef.current = onActiveIndexChange;
   onQueueExhaustedRef.current = onQueueExhausted;
 
@@ -96,19 +92,24 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
       fallbackTimerRef.current = null;
     }
     if (audioElRef.current) {
+      audioElRef.current.onloadedmetadata = null;
+      audioElRef.current.onended = null;
+      audioElRef.current.onerror = null;
       audioElRef.current.pause();
       audioElRef.current.removeAttribute('src');
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    queueRef.current = [];
+    cursorRef.current = 0;
     setIsSpeaking(false);
   }, []);
 
   const fetchTtsBlobUrl = useCallback(
     async (text: string, language: Language): Promise<string | null> => {
       const clean = text.trim();
-      if (!clean || forceOfflineRef.current) return null;
+      if (!clean || forceOfflineRef.current || !useServerTtsRef.current) return null;
 
       const cacheKey = `${language}::${clean}`;
       const cached = blobCacheRef.current.get(cacheKey);
@@ -119,9 +120,7 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
 
       const promise = (async () => {
         const controller = new AbortController();
-        const timeoutMs = forceSlowRef.current ? 1500 : 8000;
-        const timer = window.setTimeout(() => controller.abort(), timeoutMs);
-        const startedAt = performance.now();
+        const timer = window.setTimeout(() => controller.abort(), 9000);
 
         try {
           const resp = await fetch('/api/tts', {
@@ -136,12 +135,8 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
           const blob = await resp.blob();
           const url = URL.createObjectURL(blob);
           blobCacheRef.current.set(cacheKey, url);
-          const modelUsed = resp.headers.get('X-TTS-Model') || 'gemini-tts';
-          const latency = Math.round(performance.now() - startedAt);
-          onTtsMetricsRef.current?.(modelUsed, latency, true);
           return url;
         } catch {
-          onTtsMetricsRef.current?.('browser-fallback', Math.round(performance.now() - startedAt), false);
           return null;
         } finally {
           window.clearTimeout(timer);
@@ -157,7 +152,9 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
 
   const prefetchText = useCallback(
     (text: string, language: Language) => {
-      if (!text.trim() || forceOfflineRef.current) return;
+      if (!text.trim() || forceOfflineRef.current || mutedRef.current || !useServerTtsRef.current) {
+        return;
+      }
       void fetchTtsBlobUrl(text, language);
     },
     [fetchTtsBlobUrl]
@@ -178,7 +175,6 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
       onActiveIndexChangeRef.current?.(idx);
       setIsSpeaking(true);
 
-      // Pipeline next sentence immediately in background
       const nextItem = queueRef.current[idx + 1];
       if (nextItem) {
         prefetchText(nextItem.text, nextItem.language);
@@ -222,8 +218,7 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
             if (Number.isFinite(dur) && dur > 0.4) {
               if (!item.isClosing && etaRef.current - dur < 7 && etaRef.current > 0) {
                 audio.pause();
-                stopPlayback();
-                settled = true;
+                finish();
                 return;
               }
               if (words > 2) {
@@ -247,11 +242,7 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
       }
 
       // Fallback to browser SpeechSynthesis or timed captions
-      if (
-        typeof window !== 'undefined' &&
-        'speechSynthesis' in window &&
-        !mutedRef.current
-      ) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && !mutedRef.current) {
         const utterance = new SpeechSynthesisUtterance(item.text);
         utterance.lang = SPEECH_LANG_TAGS[item.language];
         const voices = window.speechSynthesis.getVoices();
@@ -269,11 +260,7 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
         fallbackTimerRef.current = window.setTimeout(advance, estimatedDurationSec * 1000);
       }
     },
-    [
-      fetchTtsBlobUrl,
-      prefetchText,
-      stopPlayback,
-    ]
+    [fetchTtsBlobUrl, prefetchText]
   );
 
   const enqueueAndPlay = useCallback(
@@ -308,13 +295,28 @@ export function useAudioQueue(options: UseAudioQueueOptions) {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.pause();
       }
-    } else if (queueRef.current[cursorRef.current] && !isSpeaking) {
-      const token = playbackTokenRef.current;
-      void playNextItem(token);
-    } else if (!paused && audioElRef.current && audioElRef.current.paused && audioElRef.current.src) {
-      void audioElRef.current.play().catch(() => {});
+    } else {
+      if (audioElRef.current && audioElRef.current.paused && audioElRef.current.src) {
+        void audioElRef.current.play().catch(() => {});
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
     }
-  }, [paused, isSpeaking, playNextItem]);
+  }, [paused]);
+
+  useEffect(() => {
+    if (muted) {
+      if (audioElRef.current && !audioElRef.current.paused) {
+        audioElRef.current.muted = true;
+      }
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } else if (audioElRef.current) {
+      audioElRef.current.muted = false;
+    }
+  }, [muted]);
 
   useEffect(() => {
     const cache = blobCacheRef.current;

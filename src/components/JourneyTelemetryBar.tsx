@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  Gauge,
-  MapPin,
-  Play,
-  RotateCcw,
-  Square,
-  Timer,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, Square } from 'lucide-react';
 import { Language, MetroLine, MetroStation } from '../types/peth';
 import { UI_COPY } from '../utils/i18n';
 import { formatCountdown } from '../utils/transitEngine';
@@ -22,18 +15,16 @@ interface JourneyTelemetryBarProps {
   totalSegmentSeconds: number;
   distanceToNextM: number | null;
   speedKmh: number | null;
-  isObservedTiming: boolean;
-  observedCount: number;
   demoPlaying: boolean;
   demoSpeed: 1 | 4;
-  autoDetect: boolean;
+  canPrevSegment: boolean;
+  canNextSegment: boolean;
+  onPrevSegment: () => void;
+  onNextSegment: () => void;
   onChangeDestination: (id: string) => void;
   onManualStopSelect: (stationId: string) => void;
   onToggleDemo: () => void;
   onToggleDemoSpeed: () => void;
-  onToggleAutoDetect: () => void;
-  onLogHopNow: () => void;
-  onResetObserved: () => void;
 }
 
 export const JourneyTelemetryBar: React.FC<JourneyTelemetryBarProps> = ({
@@ -47,190 +38,166 @@ export const JourneyTelemetryBar: React.FC<JourneyTelemetryBarProps> = ({
   totalSegmentSeconds,
   distanceToNextM,
   speedKmh,
-  isObservedTiming,
-  observedCount,
   demoPlaying,
   demoSpeed,
-  autoDetect,
+  canPrevSegment,
+  canNextSegment,
+  onPrevSegment,
+  onNextSegment,
   onChangeDestination,
   onManualStopSelect,
   onToggleDemo,
   onToggleDemoSpeed,
-  onToggleAutoDetect,
-  onLogHopNow,
-  onResetObserved,
 }) => {
   const copy = UI_COPY[language];
-  const radius = 26;
+  const radius = 24;
   const circumference = 2 * Math.PI * radius;
   const ratio = Math.max(0, Math.min(1, etaSeconds / Math.max(1, totalSegmentSeconds)));
   const dashOffset = circumference * (1 - ratio);
 
+  const distanceLabel =
+    distanceToNextM !== null
+      ? distanceToNextM >= 1000
+        ? `${(distanceToNextM / 1000).toFixed(2)} km`
+        : `${Math.round(distanceToNextM)} m`
+      : 'Timetable';
+
+  const speedLabel =
+    speedKmh !== null ? `${speedKmh} km/h` : demoPlaying ? `Demo ${demoSpeed}x` : 'Ready';
+
   return (
-    <section aria-label="Trip telemetry and controls" className="space-y-3">
-      {/* Current & Next Stop + Animated SVG Countdown Ring */}
-      <div className="rounded-2xl border border-white/10 bg-[#141B29] p-3.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-              <span>{copy.currentStop}:</span>
-              <span className="truncate font-semibold text-slate-200">
-                {currentStation.name[language]}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: line.color }}
-              />
-              <span className="truncate text-sm font-bold text-white">
-                {copy.nextStop}: {nextStation.name[language]}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-slate-300">
-              <span className="inline-flex items-center gap-1 font-mono-tabular">
-                <MapPin className="h-3 w-3 text-sky-300" />
-                {distanceToNextM !== null
-                  ? distanceToNextM >= 1000
-                    ? `${(distanceToNextM / 1000).toFixed(2)} km`
-                    : `${Math.round(distanceToNextM)} m`
-                  : 'Timetable'}
-              </span>
-              <span className="inline-flex items-center gap-1 font-mono-tabular">
-                <Gauge className="h-3 w-3 text-emerald-300" />
-                {speedKmh !== null ? `${speedKmh} km/h` : demoPlaying ? `${demoSpeed}x Sim` : '0 km/h'}
-              </span>
-              {isObservedTiming && (
-                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                  Calibrated Hop
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Animated SVG Countdown Ring */}
-          <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
-            <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
-              <circle
-                cx="32"
-                cy="32"
-                r={radius}
-                stroke="rgba(255,255,255,0.12)"
-                strokeWidth="5"
-                fill="none"
-              />
-              <circle
-                cx="32"
-                cy="32"
-                r={radius}
-                stroke={line.color}
-                strokeWidth="5"
-                strokeLinecap="round"
-                fill="none"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                className="transition-all duration-500"
-              />
-            </svg>
-            <span className="font-mono-tabular absolute text-xs font-bold text-white">
-              {formatCountdown(etaSeconds)}
-            </span>
-          </div>
+    <section
+      aria-label="Trip progress and controls"
+      className="rounded-2xl border border-white/10 bg-[#101624] p-5 space-y-4"
+    >
+      {/* Top Row: Stop Progress + SVG ETA Ring */}
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-slate-400">
+            {copy.currentStop}:{' '}
+            <span className="font-medium text-slate-200">{currentStation.name[language]}</span>
+          </p>
+          <h2 className="mt-0.5 truncate text-lg font-bold text-white">
+            {copy.nextStop}: {nextStation.name[language]}
+          </h2>
+          <p className="mt-1 font-mono-tabular text-xs text-slate-400">
+            {distanceLabel} <span aria-hidden="true">·</span> {speedLabel}
+          </p>
         </div>
 
-        {/* Destination Picker + Manual Stop Correction */}
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          <label className="block text-[11px] text-slate-400">
-            <span className="mb-1 block font-semibold">{copy.destinationLabel}</span>
-            <select
-              value={destinationId}
-              onChange={(e) => onChangeDestination(e.target.value)}
-              className="min-h-[40px] w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 text-xs font-medium text-white focus:border-white/40 focus:outline-none"
-            >
-              {stations.map((st) => (
+        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
+          <svg className="h-14 w-14 -rotate-90" viewBox="0 0 60 60" aria-hidden="true">
+            <circle
+              cx="30"
+              cy="30"
+              r={radius}
+              stroke="rgba(255,255,255,0.1)"
+              strokeWidth="4"
+              fill="none"
+            />
+            <circle
+              cx="30"
+              cy="30"
+              r={radius}
+              stroke={line.color}
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashOffset}
+              className="transition-all duration-500"
+            />
+          </svg>
+          <span className="font-mono-tabular absolute text-[11px] font-bold text-white">
+            {formatCountdown(etaSeconds)}
+          </span>
+        </div>
+      </div>
+
+      {/* Stop Selectors */}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block text-xs text-slate-400">
+          <span className="mb-1.5 block font-medium">{copy.manualCorrection}</span>
+          <select
+            value={currentStation.id}
+            onChange={(e) => onManualStopSelect(e.target.value)}
+            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#090D16] px-3 text-sm text-white focus:border-white/30 focus:outline-none"
+          >
+            {stations.map((st) => {
+              const isPassThrough =
+                st.status === 'closed_passthrough' ||
+                (line.id === 'pink' && st.id === 'shivaji_nagar');
+              return (
                 <option key={st.id} value={st.id}>
-                  {st.name[language]}
+                  {st.name[language]} {isPassThrough ? '(Pass-through)' : ''}
                 </option>
-              ))}
-            </select>
-          </label>
+              );
+            })}
+          </select>
+        </label>
 
-          <label className="block text-[11px] text-slate-400">
-            <span className="mb-1 block font-semibold">{copy.manualCorrection}</span>
-            <select
-              value={currentStation.id}
-              onChange={(e) => onManualStopSelect(e.target.value)}
-              className="min-h-[40px] w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 text-xs font-medium text-white focus:border-white/40 focus:outline-none"
-            >
-              {stations.map((st) => {
-                const isPassThrough =
-                  st.status === 'closed_passthrough' ||
-                  (line.id === 'pink' && st.id === 'shivaji_nagar');
-                return (
-                  <option key={st.id} value={st.id}>
-                    {st.name[language]} {isPassThrough ? '(Pass-through)' : ''}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
+        <label className="block text-xs text-slate-400">
+          <span className="mb-1.5 block font-medium">{copy.destinationLabel}</span>
+          <select
+            value={destinationId}
+            onChange={(e) => onChangeDestination(e.target.value)}
+            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#090D16] px-3 text-sm text-white focus:border-white/30 focus:outline-none"
+          >
+            {stations.map((st) => (
+              <option key={st.id} value={st.id}>
+                {st.name[language]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {/* Demo Ride & Stop Stepping Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleDemo}
+            className={`flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-xs font-semibold text-white transition cursor-pointer whitespace-nowrap ${
+              demoPlaying
+                ? 'bg-amber-600 hover:bg-amber-500'
+                : 'border border-white/15 bg-slate-900 hover:bg-slate-800'
+            }`}
+          >
+            {demoPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            <span>{demoPlaying ? copy.stopDemo : copy.demoRide}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleDemoSpeed}
+            className="min-h-[44px] min-w-[44px] rounded-xl border border-white/15 bg-slate-900 px-3 font-mono-tabular text-xs font-semibold text-slate-200 transition hover:bg-slate-800 cursor-pointer"
+            title="Toggle simulation speed"
+          >
+            {demoSpeed}x
+          </button>
         </div>
 
-        {/* Simulator Demo Ride + Outbound Hop Logger */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onToggleDemo}
-              className={`flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-xs font-bold text-white cursor-pointer ${
-                demoPlaying ? 'bg-amber-600' : 'border border-white/20 bg-slate-900 hover:bg-slate-800'
-              }`}
-            >
-              {demoPlaying ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-              <span>{demoPlaying ? 'Stop Sim' : copy.demoRide}</span>
-            </button>
-            <button
-              type="button"
-              onClick={onToggleDemoSpeed}
-              className="min-h-[36px] rounded-full border border-white/15 bg-slate-900 px-2.5 font-mono-tabular text-xs font-bold text-slate-200 hover:bg-slate-800 cursor-pointer"
-            >
-              {demoSpeed}x
-            </button>
-            <button
-              type="button"
-              onClick={onToggleAutoDetect}
-              className={`min-h-[36px] rounded-full border px-2.5 text-[11px] font-semibold cursor-pointer ${
-                autoDetect
-                  ? 'border-emerald-400/40 bg-emerald-950/30 text-emerald-300'
-                  : 'border-white/15 bg-slate-900 text-slate-400'
-              }`}
-            >
-              Auto-Mode {autoDetect ? 'ON' : 'OFF'}
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onLogHopNow}
-              className="flex min-h-[36px] items-center gap-1 rounded-full border border-white/15 bg-slate-900 px-2.5 text-[11px] font-medium text-sky-300 hover:bg-slate-800 cursor-pointer"
-              title="Record actual stop arrival time for return trip ETA calibration"
-            >
-              <Timer className="h-3 w-3" />
-              <span>Log Hop ({observedCount})</span>
-            </button>
-            {observedCount > 0 && (
-              <button
-                type="button"
-                onClick={onResetObserved}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-slate-900 text-slate-300 hover:bg-slate-800 cursor-pointer"
-                title="Reset observed timings"
-                aria-label="Reset observed timings"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onPrevSegment}
+            disabled={!canPrevSegment}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-slate-900 text-slate-200 transition hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+            aria-label="Previous station segment"
+            title="Previous stop"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={onNextSegment}
+            disabled={!canNextSegment}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-white/15 bg-slate-900 text-slate-200 transition hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+            aria-label="Next station segment"
+            title="Next stop"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </section>
