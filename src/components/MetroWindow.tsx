@@ -336,7 +336,7 @@ export const MetroWindow: React.FC<MetroWindowProps> = ({
               {showCaptions && (
                 <div
                   aria-live="polite"
-                  className={`rounded-2xl border border-white/15 bg-black/80 p-3.5 shadow-lg backdrop-blur ${
+                  className={`animate__animated animate__fadeIn animate__faster rounded-2xl border border-white/15 bg-black/80 p-3.5 shadow-lg backdrop-blur ${
                     audioFirst ? 'border-2' : ''
                   }`}
                 >

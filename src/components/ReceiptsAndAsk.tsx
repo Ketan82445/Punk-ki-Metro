@@ -160,7 +160,7 @@ export const ReceiptsAndAsk: React.FC<ReceiptsAndAskProps> = ({
       {/* Results: Side-by-Side Receipts Comparison OR Grounded Answer */}
       {askResult && (
         <div
-          className={`grid gap-3 ${
+          className={`animate__animated animate__fadeInUp animate__faster grid gap-3 ${
             askResult.receiptsMode && askResult.ungrounded ? 'md:grid-cols-2' : 'grid-cols-1'
           }`}
         >

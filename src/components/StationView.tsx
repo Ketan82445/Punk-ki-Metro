@@ -46,7 +46,10 @@ export const StationView: React.FC<StationViewProps> = ({
   const mins = Math.max(1, Math.ceil(etaToDepartureSec / 60));
 
   return (
-    <section aria-label="Station pre-boarding mode" className="space-y-3">
+    <section
+      aria-label="Station pre-boarding mode"
+      className="animate__animated animate__fadeIn animate__faster space-y-3"
+    >
       {/* Bold Line-Themed Station Header */}
       <div
         className="rounded-3xl border-2 bg-[#141B29] p-4 shadow-xl"

@@ -139,7 +139,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({
 
           {/* Interactive Tappable Skyline Pins once doors open */}
           {doorsOpen && (
-            <div className="absolute inset-x-0 top-5 flex flex-wrap items-center justify-center gap-2 px-3">
+            <div className="animate__animated animate__fadeIn animate__faster absolute inset-x-0 top-5 flex flex-wrap items-center justify-center gap-2 px-3">
               {landmarks.slice(0, 5).map((lm) => (
                 <button
                   key={lm.id}
@@ -191,7 +191,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({
 
           {/* Tapped Landmark Fact Popover */}
           {selectedLandmark && (
-            <div className="absolute inset-x-4 bottom-4 z-30 rounded-2xl border border-white/20 bg-slate-950/95 p-4 shadow-2xl backdrop-blur">
+            <div className="animate__animated animate__fadeInUp animate__faster absolute inset-x-4 bottom-4 z-30 rounded-2xl border border-white/20 bg-slate-950/95 p-4 shadow-2xl backdrop-blur">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span

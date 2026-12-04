@@ -151,7 +151,10 @@ export const ExitView: React.FC<ExitViewProps> = ({
   }, [station.id, radiusMeters, category]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section aria-label="Exit nearby explorer" className="space-y-3">
+    <section
+      aria-label="Exit nearby explorer"
+      className="animate__animated animate__fadeIn animate__faster space-y-3"
+    >
       {/* Header + Verified Neighborhood Heritage Card */}
       <div
         className="rounded-3xl border-2 bg-[#141B29] p-4 shadow-xl"
